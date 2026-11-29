@@ -1,0 +1,353 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = "Generador de link de WhatsApp gratis (con código QR) | PymsFlow";
+const description =
+  "Crea gratis tu enlace de WhatsApp (wa.me) con mensaje predefinido y descarga su código QR. Sin registro: el enlace se genera en tu navegador y no guardamos tu número.";
+
+// Código de país → dígitos del número nacional (para avisar si falta o sobra alguno)
+const countries = [
+  { code: "1", name: "EE. UU., Puerto Rico y Rep. Dominicana", digits: 10 },
+  { code: "52", name: "México", digits: 10 },
+  { code: "57", name: "Colombia", digits: 10 },
+  { code: "54", name: "Argentina", digits: 10 },
+  { code: "51", name: "Perú", digits: 9 },
+  { code: "56", name: "Chile", digits: 9 },
+  { code: "58", name: "Venezuela", digits: 10 },
+  { code: "593", name: "Ecuador", digits: 9 },
+  { code: "502", name: "Guatemala", digits: 8 },
+  { code: "503", name: "El Salvador", digits: 8 },
+  { code: "504", name: "Honduras", digits: 8 },
+  { code: "505", name: "Nicaragua", digits: 8 },
+  { code: "506", name: "Costa Rica", digits: 8 },
+  { code: "507", name: "Panamá", digits: 8 },
+  { code: "591", name: "Bolivia", digits: 8 },
+  { code: "595", name: "Paraguay", digits: 9 },
+  { code: "598", name: "Uruguay", digits: 8 },
+  { code: "53", name: "Cuba", digits: 8 },
+  { code: "34", name: "España", digits: 9 },
+];
+
+const presets = [
+  "Hola, quiero más información.",
+  "Hola, quiero una cotización.",
+  "Hola, vi su anuncio en Instagram y quiero hacer un pedido.",
+  "Hola, los encontré en Google y quiero agendar una cita.",
+];
+
+const faqs = [
+  {
+    q: "¿Qué es un link de WhatsApp?",
+    a: "Es un enlace del tipo wa.me/número que abre un chat contigo sin que el cliente tenga que guardar tu número. Si le añades un mensaje, el chat se abre con ese texto ya escrito y el cliente solo pulsa enviar.",
+  },
+  {
+    q: "¿Es gratis? ¿Tengo que registrarme?",
+    a: "Es gratis y sin registro. El enlace y el código QR se crean en tu navegador: tu número no se envía a ningún servidor ni lo guardamos.",
+  },
+  {
+    q: "¿Funciona con WhatsApp Business?",
+    a: "Sí. El enlace funciona igual con WhatsApp y con WhatsApp Business, en el celular y en la computadora (WhatsApp Web o la aplicación de escritorio).",
+  },
+  {
+    q: "¿Cómo escribo el número?",
+    a: "Elige el país y escribe el número como lo marcas en tu país, sin el 0 de larga distancia. En México van 10 dígitos después del 52 (sin el 1 que se usaba antes). En Argentina, WhatsApp pide un 9 después del 54: lo añadimos solos. Si escribes el número completo con + delante, se usa tal cual.",
+  },
+  {
+    q: "¿El mensaje se envía solo?",
+    a: "No. El mensaje aparece escrito en el chat y el cliente decide si lo envía o lo cambia. Nadie recibe nada hasta que el cliente pulsa enviar.",
+  },
+  {
+    q: "¿El enlace o el código QR caducan?",
+    a: "No. Funcionan mientras tu número tenga WhatsApp. Si cambias de número, crea un enlace y un QR nuevos.",
+  },
+  {
+    q: "¿Dónde pongo mi enlace de WhatsApp?",
+    a: "En la biografía de Instagram y TikTok, en tu perfil de Google, en el botón de tu página web, en los anuncios de Facebook e Instagram, en la firma del correo y, con el código QR, en tarjetas, volantes, el mostrador o el vehículo del negocio.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const toolSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Generador de link de WhatsApp con código QR",
+  url: "https://pymsflow.com/herramientas/generador-link-whatsapp",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Cualquier navegador",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  creator: { "@type": "Organization", name: "PymsFlow by Webpyms", url: "https://pymsflow.com" },
+};
+
+// WhatsApp de ventas de PymsFlow (849-853-3969): el mensaje dice de dónde viene el prospecto
+const demoUrl =
+  "https://wa.me/18498533969?text=" +
+  encodeURIComponent("Hola, vengo del generador de enlaces de WhatsApp y quiero ver cómo PymsFlow responde a mis clientes.");
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(toolSchema)} />
+
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] max-w-full h-[480px] bg-linear-to-b from-emerald-500/10 via-violet-500/5 to-transparent blur-[140px] pointer-events-none -z-10"></div>
+
+  <header class="border-b border-white/8 bg-brand-dark/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-linear-to-tr from-emerald-500 to-teal-400 p-0.5 flex items-center justify-center">
+          <span class="w-full h-full bg-[#090D16] rounded-[7px] flex items-center justify-center">
+            <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>
+          </span>
+        </span>
+        <span class="text-sm font-extrabold text-white">PymsFlow</span>
+      </a>
+      <a href="/" class="text-xs font-bold text-slate-300 hover:text-emerald-400 transition-colors">Conoce PymsFlow →</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Herramienta gratis</p>
+    <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+      Generador de link de WhatsApp, con código QR
+    </h1>
+    <p class="mt-3 max-w-2xl text-sm sm:text-base text-slate-300">
+      Escribe tu número y, si quieres, el mensaje con el que te escribirán. Copia el enlace o descarga el código QR.
+      Sin registro: todo se crea en tu navegador.
+    </p>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+      <!-- Formulario -->
+      <form id="wa-form" class="rounded-2xl border border-white/8 bg-brand-card p-5 sm:p-6 space-y-5" novalidate>
+        <div>
+          <label for="wa-country" class="block text-xs font-bold text-slate-300">País</label>
+          <select id="wa-country" class="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none">
+            {countries.map((c) => (
+              <option value={c.code} data-digits={c.digits}>{`+${c.code} · ${c.name}`}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label for="wa-phone" class="block text-xs font-bold text-slate-300">Número de WhatsApp</label>
+          <input
+            id="wa-phone"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="809 555 1234"
+            maxlength="24"
+            class="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950 px-3 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none"
+          />
+          <p id="wa-phone-hint" class="mt-1.5 text-[11px] text-slate-500" aria-live="polite">
+            Como lo marcas en tu país. Con + delante, se usa el número completo tal cual.
+          </p>
+        </div>
+
+        <div>
+          <label for="wa-message" class="block text-xs font-bold text-slate-300">Mensaje predefinido <span class="font-medium text-slate-500">(opcional)</span></label>
+          <textarea
+            id="wa-message"
+            rows="3"
+            maxlength="500"
+            placeholder="Hola, quiero más información."
+            class="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950 px-3 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none resize-y"
+          ></textarea>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            {presets.map((p) => (
+              <button type="button" class="wa-preset rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors" data-text={p}>
+                {p}
+              </button>
+            ))}
+          </div>
+          <p class="mt-3 rounded-xl bg-emerald-500/8 border border-emerald-500/20 px-3 py-2 text-[11px] text-emerald-200">
+            Consejo: usa un mensaje distinto en cada lugar (Instagram, Google, volantes). Así sabrás de dónde te escribe cada cliente.
+          </p>
+        </div>
+      </form>
+
+      <!-- Resultado -->
+      <section class="rounded-2xl border border-white/8 bg-brand-card p-5 sm:p-6" aria-labelledby="wa-result-title">
+        <h2 id="wa-result-title" class="text-xs font-bold text-slate-300">Tu enlace</h2>
+        <div class="mt-1.5 flex gap-2">
+          <input id="wa-link" readonly value="" placeholder="Escribe tu número para crear el enlace" aria-label="Enlace de WhatsApp"
+            class="min-w-0 flex-1 rounded-xl border border-white/10 bg-slate-950 px-3 py-2.5 font-['JetBrains_Mono',monospace] text-xs text-emerald-300 placeholder:text-slate-600 placeholder:font-['Plus_Jakarta_Sans',sans-serif]" />
+          <button id="wa-copy" type="button" disabled
+            class="shrink-0 rounded-xl bg-emerald-500 px-4 text-xs font-extrabold text-slate-950 hover:bg-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+            Copiar
+          </button>
+        </div>
+        <p id="wa-status" class="mt-1.5 h-4 text-[11px] text-emerald-400" aria-live="polite"></p>
+
+        <div class="mt-4 flex flex-col items-center">
+          <div class="rounded-2xl bg-white p-3">
+            <canvas id="wa-qr" width="240" height="240" class="block w-[200px] h-[200px] sm:w-[240px] sm:h-[240px]" role="img" aria-label="Código QR del enlace de WhatsApp"></canvas>
+          </div>
+          <div class="mt-4 grid w-full grid-cols-2 gap-2">
+            <a id="wa-test" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true"
+              class="pointer-events-none opacity-40 rounded-xl border border-white/10 px-3 py-2.5 text-center text-xs font-bold text-white hover:bg-white/5 transition-colors">
+              Probar enlace
+            </a>
+            <button id="wa-download" type="button" disabled
+              class="rounded-xl border border-white/10 px-3 py-2.5 text-xs font-bold text-white hover:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+              Descargar QR (PNG)
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CTA contextual -->
+    <section class="mt-10 rounded-2xl border border-emerald-500/25 bg-linear-to-br from-emerald-500/10 to-violet-500/5 p-6 sm:p-8">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white">Tu enlace trae los mensajes. ¿Quién los responde a las 11 de la noche?</h2>
+      <p class="mt-2 max-w-3xl text-sm text-slate-300">
+        PymsFlow responde con IA a los clientes que te escriben por WhatsApp, Instagram y Facebook, con los precios y la
+        información de tu negocio, y te pasa a ti los que están listos para comprar. Todo en una sola bandeja, con el
+        seguimiento de cada venta.
+      </p>
+      <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+        <a href={demoUrl} target="_blank" rel="noopener noreferrer"
+          class="rounded-xl bg-emerald-500 px-5 py-3 text-center text-sm font-extrabold text-slate-950 hover:bg-emerald-400 transition-colors">
+          Ver una demostración por WhatsApp
+        </a>
+        <a href="/" class="rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-center text-sm font-bold text-white hover:bg-white/10 transition-colors">
+          Conocer PymsFlow
+        </a>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section class="mt-12 max-w-3xl">
+      <h2 class="text-xl font-extrabold text-white">Preguntas frecuentes</h2>
+      <div class="mt-4 divide-y divide-white/8 border-y border-white/8">
+        {faqs.map((f) => (
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-slate-100">
+              {f.q}
+              <span class="text-emerald-400 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-2 text-sm text-slate-400">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/8 bg-[#05070A] py-8 text-center text-[11px] text-slate-500">
+    <a href="/" class="hover:text-emerald-400">PymsFlow</a> · Potenciado por Webpyms SRL · WhatsApp es una marca de Meta Platforms; esta herramienta no está afiliada a Meta.
+  </footer>
+</Layout>
+
+<script>
+  import qrcode from "qrcode-generator";
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const country = $<HTMLSelectElement>("wa-country");
+  const phone = $<HTMLInputElement>("wa-phone");
+  const message = $<HTMLTextAreaElement>("wa-message");
+  const hint = $<HTMLParagraphElement>("wa-phone-hint");
+  const link = $<HTMLInputElement>("wa-link");
+  const copy = $<HTMLButtonElement>("wa-copy");
+  const status = $<HTMLParagraphElement>("wa-status");
+  const test = $<HTMLAnchorElement>("wa-test");
+  const download = $<HTMLButtonElement>("wa-download");
+  const canvas = $<HTMLCanvasElement>("wa-qr");
+  const defaultHint = hint.textContent;
+
+  /** Número internacional en dígitos (sin +) y un aviso si la cantidad de dígitos no cuadra con el país */
+  function internationalNumber(): { digits: string; warning: string } {
+    const raw = phone.value.trim();
+    if (raw.startsWith("+")) {
+      const digits = raw.replace(/\D/g, "");
+      return { digits, warning: digits.length < 8 || digits.length > 15 ? "Un número internacional tiene de 8 a 15 dígitos." : "" };
+    }
+    const code = country.value;
+    const expected = Number(country.selectedOptions[0]?.dataset.digits || 0);
+    let national = raw.replace(/\D/g, "").replace(/^0+/, "");
+    // Si ya trae el código del país delante, se quita (p. ej. 1 809… o 52 55…)
+    if (national.startsWith(code) && national.length === code.length + expected) national = national.slice(code.length);
+    if (code === "52" && national.length === 13 && national.startsWith("521")) national = national.slice(3);
+    if (code === "1" && national.length === 11 && national.startsWith("1")) national = national.slice(1);
+    // México: WhatsApp ya no usa el 1 de celular (52 1 …); Argentina: necesita el 9 (54 9 …)
+    if (code === "52" && national.length === 11 && national.startsWith("1")) national = national.slice(1);
+    if (code === "54" && national.length === 11 && national.startsWith("9")) national = national.slice(1);
+    if (!national) return { digits: "", warning: "" };
+    const warning =
+      expected && national.length !== expected
+        ? `Revisa el número: en ${country.selectedOptions[0].text.split(" · ")[1]} suele tener ${expected} dígitos (escribiste ${national.length}).`
+        : "";
+    return { digits: code + (code === "54" ? "9" : "") + national, warning };
+  }
+
+  function drawQr(text: string) {
+    const ctx = canvas.getContext("2d")!;
+    if (!text) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+    const qr = qrcode(0, "M");
+    qr.addData(text);
+    qr.make();
+    const modules = qr.getModuleCount();
+    const margin = 4; // zona en blanco que piden los lectores de QR
+    const cell = Math.max(8, Math.ceil(960 / (modules + margin * 2)));
+    const size = (modules + margin * 2) * cell;
+    canvas.width = size;
+    canvas.height = size;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = "#000000";
+    for (let r = 0; r < modules; r++)
+      for (let c = 0; c < modules; c++) if (qr.isDark(r, c)) ctx.fillRect((c + margin) * cell, (r + margin) * cell, cell, cell);
+  }
+
+  function update() {
+    const { digits, warning } = internationalNumber();
+    const text = message.value.trim();
+    const url = digits ? `https://wa.me/${digits}${text ? `?text=${encodeURIComponent(text)}` : ""}` : "";
+    link.value = url;
+    hint.textContent = warning || defaultHint;
+    hint.classList.toggle("text-amber-400", !!warning);
+    hint.classList.toggle("text-slate-500", !warning);
+    copy.disabled = download.disabled = !url;
+    test.href = url || "#";
+    test.setAttribute("aria-disabled", String(!url));
+    test.classList.toggle("pointer-events-none", !url);
+    test.classList.toggle("opacity-40", !url);
+    status.textContent = "";
+    drawQr(url);
+  }
+
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(link.value);
+      status.textContent = "Enlace copiado.";
+    } catch {
+      link.select();
+      status.textContent = "Selecciónalo y cópialo con Ctrl+C (o mantén pulsado en el celular).";
+    }
+  });
+
+  download.addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = canvas.toDataURL("image/png");
+    a.download = "qr-whatsapp.png";
+    a.click();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>(".wa-preset").forEach((b) =>
+    b.addEventListener("click", () => {
+      message.value = b.dataset.text || "";
+      update();
+    })
+  );
+  [country, phone, message].forEach((el) => el.addEventListener("input", update));
+  update();
+</script>
