@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DemoForm from '../components/DemoForm.astro';
 
 // WhatsApp de ventas de PymsFlow (849-853-3969)
 const whatsapp = (text: string) => "https://wa.me/18498533969?text=" + encodeURIComponent(text);
@@ -779,6 +780,8 @@ const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostració
         </details>
       </div>
     </section>
+
+    <DemoForm />
 
     <!-- FINAL CTA -->
     <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">

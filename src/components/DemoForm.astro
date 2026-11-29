@@ -1,0 +1,200 @@
+---
+/**
+ * Solicitud de demostración: crea el prospecto en el propio PymsFlow (portal "pymsflow", contrato de los portales:
+ * POST /api/webhook/form/:slug) con cómo llegó la visita (primera visita guardada por Layout.astro).
+ */
+const ENDPOINT = "https://app.pymsflow.com/api/webhook/form/pymsflow";
+const SALES_WHATSAPP = "18498533969";
+
+const countries = [
+  { code: "1", name: "EE. UU., Puerto Rico, Rep. Dominicana" },
+  { code: "52", name: "México" },
+  { code: "57", name: "Colombia" },
+  { code: "54", name: "Argentina" },
+  { code: "51", name: "Perú" },
+  { code: "56", name: "Chile" },
+  { code: "58", name: "Venezuela" },
+  { code: "593", name: "Ecuador" },
+  { code: "502", name: "Guatemala" },
+  { code: "503", name: "El Salvador" },
+  { code: "504", name: "Honduras" },
+  { code: "505", name: "Nicaragua" },
+  { code: "506", name: "Costa Rica" },
+  { code: "507", name: "Panamá" },
+  { code: "34", name: "España" },
+];
+const volumes = ["Menos de 30", "Entre 30 y 100", "Entre 101 y 300", "Más de 300"];
+const input =
+  "mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950 px-3 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none";
+---
+
+<section id="demo" class="py-20 border-t border-white/8" data-endpoint={ENDPOINT} data-sales={SALES_WHATSAPP}>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-[1fr_1.15fr]">
+    <div>
+      <h2 class="text-xs font-bold text-emerald-400 tracking-wider uppercase">Demostración personalizada</h2>
+      <p class="mt-2 text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Descubre cómo PymsFlow puede ayudarte a vender más
+      </p>
+      <p class="mt-4 text-sm text-slate-400 leading-relaxed">
+        Déjanos tus datos y te escribimos por WhatsApp para coordinar una demostración de 15 minutos con tu negocio:
+        cómo respondería la IA a tus clientes, cómo se ve tu bandeja y qué haría falta para conectarlo.
+      </p>
+      <ul class="mt-6 space-y-2 text-sm text-slate-300">
+        {["Sin compromiso y en español", "Con tu número de WhatsApp y tus preguntas reales", "Te decimos con franqueza si te sirve o no"].map((t) => (
+          <li class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            {t}
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-xs text-slate-500">
+        ¿Prefieres escribirnos ya?{" "}
+        <a id="demo-wa-alt" href={`https://wa.me/${SALES_WHATSAPP}?text=${encodeURIComponent("Hola, quiero una demostración de PymsFlow.")}`} target="_blank" rel="noreferrer" class="text-emerald-400 underline hover:text-emerald-300">Abre WhatsApp</a>.
+      </p>
+    </div>
+
+    <form id="demo-lead-form" class="rounded-2xl border border-white/8 bg-brand-card p-5 sm:p-6 space-y-4" novalidate>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="dl-name" class="block text-xs font-bold text-slate-300">Nombre</label>
+          <input id="dl-name" name="name" required maxlength="80" autocomplete="name" class={input} />
+        </div>
+        <div>
+          <label for="dl-company" class="block text-xs font-bold text-slate-300">Empresa</label>
+          <input id="dl-company" name="company" required maxlength="80" autocomplete="organization" class={input} />
+        </div>
+      </div>
+      <div>
+        <label for="dl-phone" class="block text-xs font-bold text-slate-300">WhatsApp</label>
+        <div class="mt-1.5 flex gap-2">
+          <select id="dl-country" aria-label="País" class="w-28 shrink-0 rounded-xl border border-white/10 bg-slate-950 px-2 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none">
+            {countries.map((c) => <option value={c.code} title={c.name}>{`+${c.code}`}</option>)}
+          </select>
+          <input id="dl-phone" name="phone" type="tel" inputmode="tel" required maxlength="24" autocomplete="tel-national" placeholder="809 555 1234" class={input.replace("mt-1.5 ", "")} />
+        </div>
+      </div>
+      <div>
+        <label for="dl-email" class="block text-xs font-bold text-slate-300">Correo electrónico <span class="font-medium text-slate-500">(opcional)</span></label>
+        <input id="dl-email" name="email" type="email" maxlength="120" autocomplete="email" class={input} />
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="dl-type" class="block text-xs font-bold text-slate-300">Tipo de negocio</label>
+          <select id="dl-type" class={input}>
+            <option>Empresa de servicios</option>
+            <option>Tienda en línea</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div>
+          <label for="dl-volume" class="block text-xs font-bold text-slate-300">Consultas al mes</label>
+          <select id="dl-volume" class={input}>
+            {volumes.map((v) => <option>{v}</option>)}
+          </select>
+        </div>
+      </div>
+      <!-- Trampa para bots: una persona no ve ni llena este campo -->
+      <div class="hidden" aria-hidden="true">
+        <label for="dl-website">Sitio web</label>
+        <input id="dl-website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <label class="flex items-start gap-2 text-[12px] text-slate-400">
+        <input id="dl-consent" type="checkbox" required class="mt-0.5 accent-emerald-500" />
+        <span>Acepto que PymsFlow me contacte por WhatsApp o correo para coordinar la demostración.</span>
+      </label>
+      <button id="dl-submit" type="submit" class="w-full rounded-xl bg-emerald-500 px-4 py-3 text-sm font-extrabold text-slate-950 hover:bg-emerald-400 disabled:opacity-50 disabled:cursor-wait transition-colors">
+        Solicitar demostración
+      </button>
+      <p id="dl-status" class="text-[12px] text-slate-400 min-h-4" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const section = document.getElementById("demo")!;
+  const form = document.getElementById("demo-lead-form") as HTMLFormElement;
+  const status = document.getElementById("dl-status")!;
+  const submit = document.getElementById("dl-submit") as HTMLButtonElement;
+  const val = (id: string) => ((document.getElementById(id) as HTMLInputElement | HTMLSelectElement).value || "").trim();
+
+  /** Primera visita guardada por Layout.astro (cómo llegó); vacía si el navegador no deja guardar */
+  function firstVisit(): Record<string, string> {
+    try {
+      return JSON.parse(localStorage.getItem("pf_first_visit") || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = val("dl-name");
+    const company = val("dl-company");
+    const rawPhone = val("dl-phone");
+    const consent = (document.getElementById("dl-consent") as HTMLInputElement).checked;
+    const national = rawPhone.replace(/\D/g, "").replace(/^0+/, "");
+    if (name.length < 2 || company.length < 2 || national.length < 7) {
+      status.textContent = "Escribe tu nombre, tu empresa y tu WhatsApp.";
+      return;
+    }
+    if (!consent) {
+      status.textContent = "Marca la casilla para que podamos contactarte.";
+      return;
+    }
+    // Número internacional: con + se usa tal cual; si no, el código del país (sin repetirlo si ya lo escribieron)
+    const code = val("dl-country");
+    const phone = rawPhone.startsWith("+")
+      ? rawPhone.replace(/\D/g, "")
+      : national.startsWith(code) && national.length > 10 ? national : code + national;
+
+    submit.disabled = true;
+    submit.textContent = "Enviando…";
+    status.textContent = "";
+    const fv = firstVisit();
+    const body = {
+      name,
+      phone,
+      email: val("dl-email"),
+      service: `Demostración de PymsFlow · ${val("dl-type")}`,
+      message: `Empresa: ${company}\nConsultas al mes: ${val("dl-volume")}`,
+      source: "web_form",
+      form_name: "Solicitud de demostración",
+      page_url: location.href,
+      website: val("dl-website"),
+      first_visit_url: fv.first_visit_url || location.href,
+      referrer: fv.referrer || document.referrer || "direct",
+      device: fv.device || (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? "mobile" : "desktop"),
+      utm_source: fv.utm_source,
+      utm_medium: fv.utm_medium,
+      utm_campaign: fv.utm_campaign,
+      utm_term: fv.utm_term,
+      utm_content: fv.utm_content,
+      gclid: fv.gclid,
+      fbclid: fv.fbclid,
+    };
+    try {
+      const r = await fetch(section.dataset.endpoint!, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        keepalive: true,
+      });
+      if (!r.ok) throw new Error((await r.json().catch(() => ({})))?.error || "");
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "generate_lead", { form: "demo", tipo: val("dl-type") });
+      const wa = `https://wa.me/${section.dataset.sales}?text=${encodeURIComponent(`Hola, soy ${name} de ${company}. Acabo de pedir una demostración de PymsFlow.`)}`;
+      form.innerHTML = "";
+      const done = document.createElement("div");
+      done.className = "py-6 text-center";
+      done.innerHTML =
+        '<p class="text-lg font-extrabold text-white">¡Recibimos tu solicitud!</p>' +
+        '<p class="mt-2 text-sm text-slate-400">Te escribimos por WhatsApp para coordinar la demostración.</p>' +
+        '<a class="mt-5 inline-block rounded-xl bg-emerald-500 px-5 py-3 text-sm font-extrabold text-slate-950 hover:bg-emerald-400" target="_blank" rel="noreferrer">¿Prefieres escribirnos ahora? Abre WhatsApp</a>';
+      done.querySelector("a")!.setAttribute("href", wa);
+      form.appendChild(done);
+    } catch (err) {
+      status.textContent = (err as Error).message || "No pudimos enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.";
+      submit.disabled = false;
+      submit.textContent = "Solicitar demostración";
+    }
+  });
+</script>
