@@ -9,6 +9,41 @@ const canales = [
   { titulo: "Capta con anuncios", items: ["Meta Ads", "Google Ads", "TikTok Ads", "LinkedIn Ads", "Pinterest Ads", "Microsoft Ads"] },
   { titulo: "Conecta tu negocio", items: ["WordPress", "Shopify", "Wix", "Webflow", "HubSpot", "Salesforce", "HighLevel", "Google Analytics", "Search Console", "Stripe"] },
 ];
+const pilares = [
+  {
+    titulo: "Responde al instante",
+    lema: "Atención con IA, a cualquier hora",
+    texto: "text-emerald-400",
+    borde: "hover:border-emerald-500/40",
+    puntos: [
+      "Contesta con los servicios, precios y políticas de tu negocio. En tiendas, con el precio y la existencia del momento.",
+      "Entiende las notas de voz: las transcribe y las responde como cualquier mensaje.",
+      "Te pasa el chat con un resumen cuando el cliente pide una persona, envía un comprobante o hace un reclamo.",
+    ],
+  },
+  {
+    titulo: "Organiza cada oportunidad",
+    lema: "Control de tu proceso comercial",
+    texto: "text-violet-400",
+    borde: "hover:border-violet-500/40",
+    puntos: [
+      "WhatsApp, Instagram, Facebook y los formularios de tu web en una sola bandeja.",
+      "Cada prospecto en su etapa del embudo, con el historial de la conversación.",
+      "Ves quién espera respuesta y desde cuándo, y de qué anuncio o búsqueda llegó.",
+    ],
+  },
+  {
+    titulo: "Vende más",
+    lema: "Menos oportunidades perdidas",
+    texto: "text-cyan-400",
+    borde: "hover:border-cyan-500/40",
+    puntos: [
+      "Te avisa cuando un prospecto está listo, con lo que pidió y sus datos.",
+      "Te recuerda las cotizaciones sin respuesta y te sugiere qué escribir.",
+      "Responde las reseñas de Google y los comentarios desde el mismo lugar.",
+    ],
+  },
+];
 const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostración guiada de 10 minutos de PymsFlow para el WhatsApp de mi empresa.");
 ---
 
@@ -50,13 +85,13 @@ const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostració
       <div class="flex items-center gap-2.5">
         <a
           href="https://app.pymsflow.com/login"
-          class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10"
+          class="px-2.5 sm:px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10 whitespace-nowrap"
         >
           Iniciar Sesión
         </a>
         <a
           href="#precios"
-          class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all shadow-md shadow-emerald-500/20 active:scale-[0.98] cursor-pointer flex items-center gap-1.5"
+          class="px-3 sm:px-4 py-2 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all shadow-md shadow-emerald-500/20 active:scale-[0.98] cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
         >
           <span>Ver Planes</span>
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -68,62 +103,49 @@ const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostració
   </header>
 
   <main>
-    <!-- HERO SECTION -->
-    <section class="pt-16 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center relative">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-bold mb-6 shadow-inner">
+    <!-- HERO -->
+    <section class="pt-14 sm:pt-16 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center relative">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-bold mb-6">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        <span>Sistema de captación y seguimiento de clientes para negocios latinos</span>
+        <span>CRM de ventas con IA para WhatsApp, Instagram y Facebook</span>
       </div>
 
       <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] max-w-4xl mx-auto">
-        Deja de perder clientes{" "}
-        <span class="bg-linear-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-          por no contestar a tiempo
-        </span>
+        Convierte más conversaciones de WhatsApp{" "}
+        <span class="bg-linear-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">en clientes</span>
       </h1>
 
-      <p class="mt-5 text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
-        PymsFlow te ayuda a <strong>captar clientes desde tu página web, Google, Facebook e Instagram</strong> y reúne cada mensaje y cada pedido en una sola bandeja, para que tu equipo conteste rápido y ningún prospecto se quede sin seguimiento. Atiendes por el canal de cada cliente (WhatsApp, Instagram, Facebook Messenger o formulario web), en español, y tú decides si responde tu equipo o un asistente de IA.
+      <p class="mt-5 text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        Un asistente de IA responde al instante con la información de tu negocio, organiza cada prospecto y te avisa
+        cuando un cliente está listo para comprar. Todo en una sola bandeja.
       </p>
 
-      <!-- CTAs -->
       <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
         <a
           href={whatsappDemoUrl}
           target="_blank"
           rel="noreferrer"
-          class="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-2 active:scale-[0.98] cursor-pointer"
+          class="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-2 active:scale-[0.98]"
         >
-          <svg class="w-4 h-4 fill-slate-950" viewBox="0 0 24 24">
-            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-          </svg>
-          <span>Solicitar Demo Guiada (10 min)</span>
+          <svg class="w-4 h-4 fill-slate-950" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span>Solicitar demostración</span>
         </a>
         <a
-          href="#demostracion"
-          class="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-bold bg-[#0F172A] hover:bg-[#1E293B] text-slate-200 border border-white/10 hover:border-white/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+          href="/herramientas/prueba-asistente-ia"
+          class="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-bold bg-[#0F172A] hover:bg-[#1E293B] text-slate-200 border border-white/10 hover:border-white/20 transition-all flex items-center justify-center gap-2"
         >
-          <svg class="w-3.5 h-3.5 fill-slate-300" viewBox="0 0 24 24">
-            <polygon points="5 3 19 12 5 21 5 3"/>
-          </svg>
-          <span>Ver Cómo Funciona</span>
+          <span>Prueba la IA con tu web, gratis</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
         </a>
       </div>
 
-      <!-- Trust signals -->
       <div class="mt-6 flex flex-wrap items-center justify-center gap-y-2 gap-x-6 text-xs text-slate-400">
-        <span class="flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-          Todos tus canales en una sola bandeja
-        </span>
-        <span class="flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-          IA opcional: tú decides quién responde
-        </span>
-        <span class="flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-          API oficial de WhatsApp
-        </span>
+        {["API oficial de WhatsApp", "Sigues usando la app en tu celular", "En español, para Latinoamérica y EE. UU."].map((t) => (
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            {t}
+          </span>
+        ))}
       </div>
     </section>
 
@@ -303,72 +325,78 @@ const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostració
       </div>
     </section>
 
-    <!-- VALUE PROPOSITION PILLARS -->
+    <!-- EL PROBLEMA -->
+    <section id="problema" class="py-20 border-t border-white/8">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div>
+          <h2 class="text-xs font-bold text-emerald-400 tracking-wider uppercase">El problema</h2>
+          <p class="mt-2 text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            ¿Cuántos clientes estás perdiendo sin darte cuenta?
+          </p>
+          <p class="mt-4 text-sm text-slate-400 leading-relaxed">
+            Conseguir un cliente potencial cuesta dinero. Perderlo por falta de organización cuesta todavía más. Muchas
+            veces el problema no es conseguir más prospectos, sino aprovechar mejor los que ya te escriben.
+          </p>
+        </div>
+        <ul class="space-y-3">
+          {[
+            "Te escriben cuando no puedes responder, y el cliente le compra a quien contestó primero.",
+            "Tus clientes esperan horas por una respuesta, o se quedan sin ella.",
+            "Envías cotizaciones y nadie les da seguimiento.",
+            "Los mensajes están repartidos entre WhatsApp, Instagram, Facebook y tu web.",
+            "Pagas publicidad sin saber cuántos de esos mensajes terminaron en venta.",
+          ].map((t) => (
+            <li class="flex items-start gap-3 rounded-xl border border-white/8 bg-[#0F172A]/80 p-4 text-sm text-slate-200">
+              <svg class="w-5 h-5 mt-px text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROPUESTA DE VALOR -->
     <section id="funcionalidades" class="py-20 border-t border-white/8 bg-[#090D16]/50">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-14">
-          <h2 class="text-xs font-bold text-emerald-400 tracking-wider uppercase">Tu Departamento de Crecimiento Comercial</h2>
+          <h2 class="text-xs font-bold text-emerald-400 tracking-wider uppercase">La solución</h2>
           <p class="mt-2 text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Todo lo que una empresa necesita para captar, atender y vender en un solo lugar
+            Cada conversación, convertida en una oportunidad de venta
+          </p>
+          <p class="mt-3 text-sm text-slate-400">
+            PymsFlow conecta tus canales, atiende con IA y ordena tu proceso de ventas para que tú te dediques a cerrar.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Pilar 1 -->
-          <div class="p-5 rounded-2xl bg-[#0F172A]/80 border border-white/8 hover:border-emerald-500/40 transition-all group">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-4 group-hover:scale-105 transition-transform">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {pilares.map((p) => (
+            <div class={`p-6 rounded-2xl bg-[#0F172A]/80 border border-white/8 transition-all ${p.borde}`}>
+              <p class={`text-[11px] font-bold uppercase tracking-wider ${p.texto}`}>{p.lema}</p>
+              <h3 class="mt-1 text-lg font-extrabold text-white">{p.titulo}</h3>
+              <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                {p.puntos.map((t) => (
+                  <li class="flex items-start gap-2">
+                    <svg class="w-4 h-4 mt-0.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <h3 class="text-sm font-bold text-white mb-2">Captación Web & Meta Ads</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Portales web ultrarrápidos con SEO local y formularios de anuncios de Facebook e Instagram que entran directo a tu embudo, con cada respuesta del cliente guardada en su ficha.
-            </p>
-          </div>
-
-          <!-- Pilar 2 -->
-          <div class="p-5 rounded-2xl bg-[#0F172A]/80 border border-white/8 hover:border-violet-500/40 transition-all group">
-            <div class="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-4 group-hover:scale-105 transition-transform">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
-            </div>
-            <h3 class="text-sm font-bold text-white mb-2">Transcripción de Notas de Voz</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Muchos clientes prefieren enviar audios. El sistema los transcribe en segundos para que tu asesor los lea sin ponerse audífonos, y la IA los responde como cualquier otro mensaje.
-            </p>
-          </div>
-
-          <!-- Pilar 3 -->
-          <div class="p-5 rounded-2xl bg-[#0F172A]/80 border border-white/8 hover:border-cyan-500/40 transition-all group">
-            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-4 group-hover:scale-105 transition-transform">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            </div>
-            <h3 class="text-sm font-bold text-white mb-2">Redes con Aprobación en 1 Clic</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Un community manager con IA prepara las publicaciones semanales con tus productos reales. Nada se publica sin tu visto bueno.
-            </p>
-          </div>
-
-          <!-- Pilar 4 -->
-          <div class="p-5 rounded-2xl bg-[#0F172A]/80 border border-white/8 hover:border-amber-500/40 transition-all group">
-            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-4 group-hover:scale-105 transition-transform">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
-            </div>
-            <h3 class="text-sm font-bold text-white mb-2">WhatsApp con API oficial</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Donde tus clientes lo usan (muy común en Latinoamérica y en comunidades latinas), conectamos tu número con la API oficial y sigues usando la app WhatsApp Business en tu celular. Además, atiendes Instagram, Facebook Messenger y los formularios de tu web en la misma bandeja.
-            </p>
-          </div>
+          ))}
         </div>
 
-        <!-- CALLOUT: GARANTÍAS DE CONTROL HUMANO -->
+        <!-- Control humano -->
         <div class="mt-12 p-6 rounded-2xl bg-linear-to-r from-emerald-950/40 via-[#0B0F1A] to-slate-900/60 border border-emerald-500/25 flex flex-col md:flex-row items-center justify-between gap-6">
           <div class="flex items-start gap-4">
             <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
             </div>
             <div>
-              <h4 class="text-sm font-bold text-white">Tú decides quién responde: tu equipo, la IA, o los dos</h4>
+              <h3 class="text-sm font-bold text-white">Tú decides quién responde: tu equipo, la IA o los dos</h3>
               <p class="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
-                El asistente de IA es opcional y lo configuras tú. Puedes dejar que tu equipo responda todo, usar el Copiloto para que sugiera respuestas que tu asesor revisa, o dejar que la IA atienda las preguntas frecuentes. Cuando un cliente envía un comprobante, hace un reclamo o pide hablar con una persona, la conversación pasa a tu asesor con un resumen. La IA nunca inventa precios ni confirma pagos, entregas o citas.
+                La IA es opcional. Puedes dejar que tu equipo responda todo, usar el Copiloto para que sugiera respuestas que
+                tu asesor revisa, o dejar que la IA atienda las preguntas frecuentes. En cuanto tu asesor escribe, la IA se
+                hace a un lado. Nunca inventa precios ni confirma pagos, entregas o citas.
               </p>
             </div>
           </div>
@@ -376,7 +404,7 @@ const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostració
             href="#faq"
             class="px-4 py-2 rounded-lg text-xs font-bold text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-all whitespace-nowrap"
           >
-            Ver Políticas de Seguridad
+            Ver preguntas frecuentes
           </a>
         </div>
       </div>
@@ -414,16 +442,18 @@ const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostració
     <section class="py-16 border-t border-white/8">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
-          Hecho para negocios de dueños latinos en Estados Unidos
+          Hecho para negocios latinos, en Latinoamérica y en Estados Unidos
         </h2>
         <p class="mt-3 text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          Tus clientes te buscan en Google, te ven en Instagram y Facebook, llenan el formulario de tu página o te escriben por el canal que prefieran. Si trabajas en construcción, limpieza, belleza, restaurantes, salud, tiendas o cualquier negocio de servicios, PymsFlow junta todo en un solo lugar para que contestes a tiempo y des seguimiento a cada cotización.
+          Tus clientes te buscan en Google, te ven en Instagram y Facebook, llenan el formulario de tu página o te escriben
+          por WhatsApp. Si tienes una empresa de servicios (limpieza, construcción, instalaciones, fumigación, salud,
+          belleza) o una tienda en línea, PymsFlow junta todo en un solo lugar para que contestes a tiempo y des seguimiento
+          a cada cotización.
         </p>
         <div class="mt-6 flex flex-wrap justify-center gap-2 text-[11px] font-semibold text-slate-300">
-          <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10">Plataforma en español</span>
-          <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10">Precios en dólares</span>
-          <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10">Web, redes y mensajería en un solo lugar</span>
-          <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10">Sin cobro por contacto</span>
+          {["Plataforma en español", "Precio en dólares", "WhatsApp, redes y web en un solo lugar", "Sin cobro por contacto"].map((t) => (
+            <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10">{t}</span>
+          ))}
         </div>
       </div>
     </section>
