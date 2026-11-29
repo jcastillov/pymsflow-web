@@ -12,6 +12,8 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// ID de medición de GA4 (propiedad pymsflow.com, cuenta Webpyms); es público, va en el HTML
+const GA_ID = "G-WSD3H4WLYM";
 ---
 
 <!doctype html>
@@ -85,6 +87,35 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
           }
         ],
         "description": "Sistema en español de captación de clientes y CRM multicanal (web, Google, Meta Ads, WhatsApp, Instagram, Messenger) con seguimiento de ventas y asistente de IA opcional, para negocios latinos en Estados Unidos y Latinoamérica."
+      }
+    </script>
+
+    <!-- Google Analytics 4: solo en pymsflow.com (las vistas previas de Cloudflare y el desarrollo local no cuentan) -->
+    <script is:inline define:vars={{ gaId: GA_ID }}>
+      if (location.hostname === "pymsflow.com" && /^G-[A-Z0-9]+$/.test(gaId)) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        // Espacio Económico Europeo, Reino Unido y Suiza: sin cookies, porque el sitio no tiene aviso de consentimiento
+        gtag("consent", "default", {
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          analytics_storage: "denied",
+          region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"],
+        });
+        gtag("js", new Date());
+        gtag("config", gaId);
+        const tag = document.createElement("script");
+        tag.async = true;
+        tag.src = "https://www.googletagmanager.com/gtag/js?id=" + gaId;
+        document.head.appendChild(tag);
+        // Clic hacia el WhatsApp de ventas desde cualquier página (evento clave)
+        document.addEventListener("click", (e) => {
+          if (e.target instanceof Element && e.target.closest('a[href^="https://wa.me/18498533969"]'))
+            gtag("event", "clic_demo_whatsapp", { origen: location.pathname });
+        });
       }
     </script>
   </head>

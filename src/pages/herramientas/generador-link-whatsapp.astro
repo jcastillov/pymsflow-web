@@ -260,6 +260,10 @@ const demoUrl =
   const download = $<HTMLButtonElement>("wa-download");
   const canvas = $<HTMLCanvasElement>("wa-qr");
   const defaultHint = hint.textContent;
+  // Eventos de GA4 (solo existe gtag en pymsflow.com; ver Layout.astro). Nunca se envía el número
+  const track = (name: string, params: Record<string, string> = {}) =>
+    (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.("event", name, params);
+  let linkTracked = false;
 
   /** Número internacional en dígitos (sin +) y un aviso si la cantidad de dígitos no cuadra con el país */
   function internationalNumber(): { digits: string; warning: string } {
@@ -323,12 +327,18 @@ const demoUrl =
     test.classList.toggle("opacity-40", !url);
     status.textContent = "";
     drawQr(url);
+    // Una vez por visita, cuando el número ya está completo
+    if (url && !warning && !linkTracked) {
+      linkTracked = true;
+      track("generar_enlace", { codigo_pais: phone.value.trim().startsWith("+") ? "manual" : country.value, con_mensaje: text ? "si" : "no" });
+    }
   }
 
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(link.value);
       status.textContent = "Enlace copiado.";
+      track("copiar_enlace");
     } catch {
       link.select();
       status.textContent = "Selecciónalo y cópialo con Ctrl+C (o mantén pulsado en el celular).";
@@ -340,7 +350,10 @@ const demoUrl =
     a.href = canvas.toDataURL("image/png");
     a.download = "qr-whatsapp.png";
     a.click();
+    track("descargar_qr");
   });
+
+  test.addEventListener("click", () => link.value && track("probar_enlace"));
 
   document.querySelectorAll<HTMLButtonElement>(".wa-preset").forEach((b) =>
     b.addEventListener("click", () => {
