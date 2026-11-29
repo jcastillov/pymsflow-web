@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 // WhatsApp de ventas de PymsFlow (849-853-3969)
 const whatsapp = (text: string) => "https://wa.me/18498533969?text=" + encodeURIComponent(text);
 const canales = [
-  { titulo: "Atiende por mensajería", items: ["WhatsApp", "SMS", "Instagram", "Messenger", "Telegram", "iMessage", "Correo electrónico"] },
+  { titulo: "Atiende por mensajería", items: ["WhatsApp", "Instagram", "Messenger", "Formularios de tu web"] },
   { titulo: "Publica en tus redes", items: ["Instagram", "Facebook", "TikTok", "YouTube", "LinkedIn", "X", "Threads", "Pinterest", "Google Business Profile"] },
   { titulo: "Capta con anuncios", items: ["Meta Ads", "Google Ads", "TikTok Ads", "LinkedIn Ads", "Pinterest Ads", "Microsoft Ads"] },
   { titulo: "Conecta tu negocio", items: ["WordPress", "Shopify", "Wix", "Webflow", "HubSpot", "Salesforce", "HighLevel", "Google Analytics", "Search Console", "Stripe"] },
@@ -83,7 +83,7 @@ const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostració
       </h1>
 
       <p class="mt-5 text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
-        PymsFlow te ayuda a <strong>captar clientes desde tu página web, Google, Facebook e Instagram</strong> y reúne cada mensaje y cada pedido en una sola bandeja, para que tu equipo conteste rápido y ningún prospecto se quede sin seguimiento. Atiendes por el canal de cada cliente (WhatsApp, SMS, Instagram, Messenger, correo o formulario web), en español, y tú decides si responde tu equipo o un asistente de IA.
+        PymsFlow te ayuda a <strong>captar clientes desde tu página web, Google, Facebook e Instagram</strong> y reúne cada mensaje y cada pedido en una sola bandeja, para que tu equipo conteste rápido y ningún prospecto se quede sin seguimiento. Atiendes por el canal de cada cliente (WhatsApp, Instagram, Facebook Messenger o formulario web), en español, y tú decides si responde tu equipo o un asistente de IA.
       </p>
 
       <!-- CTAs -->
@@ -212,7 +212,7 @@ const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostració
               </div>
               <p class="text-[11px] text-slate-400 truncate">"Vi su anuncio, ¿me pueden dar el precio?"</p>
               <div class="flex items-center gap-1.5 mt-1.5">
-                <span class="text-[9px] bg-sky-500/20 text-sky-300 px-1 rounded-sm font-bold">SMS</span>
+                <span class="text-[9px] bg-sky-500/20 text-sky-300 px-1 rounded-sm font-bold">Messenger</span>
                 <span class="text-[9px] bg-amber-500/20 text-amber-300 px-1 rounded-sm font-bold">Precio</span>
               </div>
             </div>
@@ -354,7 +354,7 @@ const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostració
             </div>
             <h3 class="text-sm font-bold text-white mb-2">WhatsApp con API oficial</h3>
             <p class="text-xs text-slate-400 leading-relaxed">
-              Donde tus clientes lo usan (muy común en Latinoamérica y en comunidades latinas), conectamos tu número con la API oficial y sigues usando la app WhatsApp Business en tu celular. Si no, atiendes por SMS, Instagram, Messenger, correo o formulario web.
+              Donde tus clientes lo usan (muy común en Latinoamérica y en comunidades latinas), conectamos tu número con la API oficial y sigues usando la app WhatsApp Business en tu celular. Además, atiendes Instagram, Facebook Messenger y los formularios de tu web en la misma bandeja.
             </p>
           </div>
         </div>
@@ -672,33 +672,11 @@ const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostració
             <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </summary>
           <div class="px-4.5 pb-4.5 pt-1 text-xs text-slate-400 leading-relaxed border-t border-white/5 bg-slate-950/40">
-            Sí. La plataforma está en español y el plan se cobra en dólares. No depende de WhatsApp: puedes captar clientes con tu página web, formularios de Meta Ads y Google, y atenderlos por SMS, correo, Instagram, Messenger o formulario web. Si tus clientes usan WhatsApp, lo conectas con la API oficial como un canal más.
+            Sí. La plataforma está en español y el plan se cobra en dólares. No depende de WhatsApp: puedes captar clientes con tu página web, formularios de Meta Ads y Google, y atenderlos por Instagram, Facebook Messenger o formulario web. Si tus clientes usan WhatsApp, lo conectas con la API oficial como un canal más.
           </div>
         </details>
 
-        <details class="rounded-xl border border-white/8 bg-brand-card overflow-hidden group">
-          <summary class="w-full text-left p-4.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/2 text-xs sm:text-sm font-bold text-white list-none">
-            <span>¿Puedo enviar SMS a mis clientes?</span>
-            <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </summary>
-          <div class="px-4.5 pb-4.5 pt-1 text-xs text-slate-400 leading-relaxed border-t border-white/5 bg-slate-950/40">
-            Sí. Los SMS se usan para contestar a clientes que te escribieron o que aceptaron recibir tus mensajes. En Estados Unidos la ley exige ese consentimiento, y los operadores piden registrar tu negocio y el tipo de mensajes que enviarás (registro A2P 10DLC). Te ayudamos con ese registro para que tus mensajes no sean bloqueados. No es una herramienta para enviar SMS masivos a listas compradas.
-          </div>
-        </details>
 
-        <details class="rounded-xl border border-white/8 bg-brand-card overflow-hidden group">
-          <summary class="w-full text-left p-4.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/2 text-xs sm:text-sm font-bold text-white list-none">
-            <span>¿Qué es el registro A2P 10DLC y por qué lo necesito para enviar SMS?</span>
-            <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </summary>
-          <div class="px-4.5 pb-4.5 pt-1 text-xs text-slate-400 leading-relaxed border-t border-white/5 bg-slate-950/40">
-            <p>A2P 10DLC es el sistema con el que las operadoras de Estados Unidos (AT&amp;T, T-Mobile, Verizon y otras) controlan los SMS que envía un negocio desde un número local de 10 dígitos. Antes de enviar, el negocio debe registrarse y explicar para qué usará los mensajes. Sin ese registro, las operadoras suelen filtrar o bloquear los SMS.</p>
-            <p class="mt-2"><strong class="text-slate-300">Qué se registra:</strong> los datos de tu negocio (nombre legal, dirección, sitio web y, normalmente, su número de identificación fiscal o EIN) y el tipo de mensajes que enviarás, con ejemplos y la forma en que tus clientes aceptan recibirlos.</p>
-            <p class="mt-2"><strong class="text-slate-300">Cuánto tarda:</strong> la aprobación depende de las operadoras y suele tomar desde unos días hasta un par de semanas. Por eso conviene empezar el registro antes de necesitar los SMS.</p>
-            <p class="mt-2"><strong class="text-slate-300">Cuánto cuesta:</strong> el registro y los cargos por mensaje los cobran las operadoras según tu uso y no están incluidos en el plan.</p>
-            <p class="mt-2">Te guiamos en el proceso para que tu solicitud lleve la información correcta. La aprobación final la decide la operadora, no PymsFlow.</p>
-          </div>
-        </details>
 
         <details class="rounded-xl border border-white/[0.08] bg-[#0B0F1A] overflow-hidden group">
           <summary class="w-full text-left p-4.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.02] text-xs sm:text-sm font-bold text-white list-none">
@@ -706,7 +684,7 @@ const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostració
             <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </summary>
           <div class="px-4.5 pb-4.5 pt-1 text-xs text-slate-400 leading-relaxed border-t border-white/5 bg-slate-950/40">
-            El plan cubre la plataforma, tus asesores y los contactos ilimitados. Lo que cobran terceros se paga según tu uso: los mensajes de WhatsApp según las tarifas vigentes de Meta, y los SMS y su registro según las tarifas de los operadores. No les agregamos recargo y te explicamos de antemano cuánto esperar según tu volumen.
+            El plan cubre la plataforma, tus asesores y los contactos ilimitados. Lo que cobran terceros se paga según tu uso: los mensajes de WhatsApp que inicias con plantillas, según las tarifas vigentes de Meta. No les agregamos recargo y te explicamos de antemano cuánto esperar según tu volumen.
           </div>
         </details>
 
