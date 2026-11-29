@@ -84,6 +84,24 @@ const GA_ID = "G-WSD3H4WLYM";
       }
     </script>
 
+    <!-- Primera visita (cómo llegó): la usa el formulario de demostración para el bloque "Cómo llegó" del CRM -->
+    <script is:inline>
+      try {
+        if (!localStorage.getItem("pf_first_visit")) {
+          const q = new URLSearchParams(location.search);
+          const fv = {
+            first_visit_url: location.href,
+            referrer: document.referrer || "direct",
+            device: /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? "mobile" : "desktop",
+          };
+          ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"].forEach((k) => {
+            if (q.get(k)) fv[k] = q.get(k).slice(0, 200);
+          });
+          localStorage.setItem("pf_first_visit", JSON.stringify(fv));
+        }
+      } catch {}
+    </script>
+
     <!-- Google Analytics 4: solo en pymsflow.com (las vistas previas de Cloudflare y el desarrollo local no cuentan) -->
     <script is:inline define:vars={{ gaId: GA_ID }}>
       if (location.hostname === "pymsflow.com" && /^G-[A-Z0-9]+$/.test(gaId)) {
