@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  updated: string;
+}
+const { title, description, heading, updated } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <header class="border-b border-white/8 bg-brand-dark/85 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-linear-to-tr from-emerald-500 to-teal-400 p-0.5 flex items-center justify-center">
+          <span class="w-full h-full bg-[#090D16] rounded-[7px] flex items-center justify-center">
+            <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>
+          </span>
+        </span>
+        <span class="text-sm font-extrabold text-white">PymsFlow</span>
+      </a>
+      <a href="/" class="text-xs font-bold text-slate-300 hover:text-emerald-400 transition-colors">Volver al inicio →</a>
+    </div>
+  </header>
+
+  <main class="legal max-w-3xl mx-auto px-4 sm:px-6 py-12">
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">{heading}</h1>
+    <p class="mt-2 text-xs text-slate-500">Última actualización: {updated}</p>
+    <slot />
+  </main>
+
+  <footer class="border-t border-white/8 bg-[#05070A] py-8 text-center text-[11px] text-slate-500">
+    <a href="/" class="hover:text-emerald-400">PymsFlow</a> · Webpyms SRL ·
+    <a href="/privacidad" class="hover:text-emerald-400">Privacidad</a> ·
+    <a href="/terminos" class="hover:text-emerald-400">Términos</a>
+  </footer>
+</Layout>
+
+<style is:global>
+  .legal h2 { margin-top: 2.25rem; font-size: 1.125rem; font-weight: 800; color: #fff; }
+  .legal h3 { margin-top: 1.25rem; font-size: 0.95rem; font-weight: 700; color: #e2e8f0; }
+  .legal p, .legal li { margin-top: 0.6rem; font-size: 0.875rem; line-height: 1.7; color: #cbd5e1; }
+  .legal ul { margin-top: 0.4rem; padding-left: 1.25rem; list-style: disc; }
+  .legal a { color: #34d399; text-decoration: underline; }
+  .legal strong { color: #f1f5f9; }
+</style>
