@@ -9,7 +9,7 @@ const canales = [
   { titulo: "Capta con anuncios", items: ["Meta Ads", "Google Ads", "TikTok Ads", "LinkedIn Ads", "Pinterest Ads", "Microsoft Ads"] },
   { titulo: "Conecta tu negocio", items: ["WordPress", "Shopify", "Wix", "Webflow", "HubSpot", "Salesforce", "HighLevel", "Google Analytics", "Search Console", "Stripe"] },
 ];
-const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostración guiada de 10 minutos del Plan Pro para el WhatsApp de mi empresa.");
+const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostración guiada de 10 minutos de PymsFlow para el WhatsApp de mi empresa.");
 ---
 
 <Layout>
@@ -511,213 +511,103 @@ const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostració
       </div>
     </section>
 
-    <!-- PRICING TABLE (LOS 3 PLANES OFICIALES) -->
+    <!-- PRECIOS: UN SOLO PLAN -->
     <section id="precios" class="py-24 border-t border-white/8 bg-brand-dark relative">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
-          <h2 class="text-xs font-bold text-emerald-400 tracking-wider uppercase">Precios Transparentes</h2>
+          <h2 class="text-xs font-bold text-emerald-400 tracking-wider uppercase">Precios simples y transparentes</h2>
           <p class="mt-2 text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Un precio fijo por plan, en dólares.
+            Todo lo que necesitas para empezar a crecer.
           </p>
           <p class="mt-2 text-xs sm:text-sm text-slate-400">
-            Guarda 10,000 o 100,000 contactos sin pagar por cada uno.
-          </p>
-          <p class="mt-3 text-[11px] text-slate-500">
-            En la demo te ayudamos a elegir el plan que se ajusta a tu equipo y tus canales. ¿Prefieres correo? Escríbenos a <a href="mailto:info@webpyms.com" class="underline hover:text-emerald-400">info@webpyms.com</a>.
+            Un solo plan, en dólares. Guarda 10,000 o 100,000 contactos sin pagar por cada uno.
           </p>
         </div>
 
-        <!-- Pricing Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-          <!-- PLAN STARTER -->
-          <div class="rounded-2xl bg-brand-card border border-white/10 p-6 flex flex-col justify-between hover:border-white/20 transition-all">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="text-base font-extrabold text-white">Starter</h3>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-sm bg-white/5 text-slate-300">
-                  Microempresas
-                </span>
-              </div>
-              <p class="text-xs text-slate-400 mb-5">
-                Ideal para negocios y consultorios que necesitan ordenar sus clientes y mensajes en un solo lugar.
-              </p>
+        <div class="max-w-xl mx-auto rounded-2xl bg-[#0F172A] border-2 border-emerald-500/60 p-6 sm:p-8 shadow-2xl shadow-emerald-500/10">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="text-lg font-extrabold text-white">PymsFlow Business</h3>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-sm bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Todo incluido</span>
+          </div>
+          <p class="mt-2 text-xs sm:text-sm text-slate-300">
+            Para empresas que quieren profesionalizar su atención y gestión comercial.
+          </p>
 
-              <div class="mb-6">
-                <div class="flex items-baseline gap-1">
-                  <span class="text-3xl sm:text-4xl font-extrabold text-white">US$ 49</span>
-                  <span class="text-xs text-slate-400 font-medium">/ mes</span>
-                </div>
-                <p class="text-[11px] text-slate-500 mt-1">o US$ 490 al año (2 meses gratis)</p>
-              </div>
-
-              <div class="space-y-2.5 text-xs text-slate-300 mb-8 border-t border-white/8 pt-5">
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Hasta <strong>3 Asesores</strong> incluidos</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span><strong>1 Línea WhatsApp</strong> (API oficial, opcional)</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Bandeja de Conversaciones + Tablero Kanban</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Contactos y mensajes <strong>ilimitados</strong></span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Respuestas rápidas, notas internas y tareas</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Formularios web y correo electrónico</span>
-                </div>
-              </div>
+          <div class="mt-6">
+            <div class="flex items-baseline gap-1">
+              <span class="text-4xl sm:text-5xl font-extrabold text-white">US$ 59</span>
+              <span class="text-sm text-slate-400 font-medium">/ mes</span>
             </div>
-
-            <a
-              href={whatsapp("Hola, me interesa el Plan Starter de PymsFlow.")}
-              target="_blank"
-              rel="noreferrer"
-              class="w-full py-3 rounded-xl text-xs font-extrabold bg-[#1E293B] hover:bg-[#334155] text-slate-200 border border-white/10 hover:border-white/20 transition-all text-center block cursor-pointer"
-            >
-              Elegir Starter
-            </a>
+            <p class="mt-1 text-[12px] text-emerald-400/90 font-medium">
+              o US$ 590 al año: 2 meses gratis y la configuración asistida incluida
+            </p>
           </div>
 
-          <!-- PLAN PRO / GROWTH (DESTACADO) -->
-          <div class="rounded-2xl bg-[#0F172A] border-2 border-emerald-500/60 p-6 flex flex-col justify-between relative shadow-2xl shadow-emerald-500/10">
-            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-linear-to-r from-emerald-500 to-teal-400 text-slate-950 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-md">
-              ⭐ Recomendado
-            </div>
+          <ul class="mt-6 grid sm:grid-cols-2 gap-x-5 gap-y-2.5 border-t border-white/8 pt-6 text-xs text-slate-200">
+            {[
+              "1 espacio de trabajo para tu empresa",
+              "Hasta 3 usuarios",
+              "1 número de WhatsApp (API oficial; sigues usando la app)",
+              "Instagram y Facebook: mensajes y comentarios",
+              "Bandeja de entrada unificada",
+              "Asistente de IA y respuestas de IA incluidas",
+              "Base de conocimiento de tu negocio",
+              "Embudo de ventas",
+              "Tienda en línea (WooCommerce)",
+              "Reseñas de Google",
+              "Soporte en español",
+            ].map((item) => (
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 mt-px text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
 
-            <div>
-              <div class="flex items-center justify-between mb-4 mt-1">
-                <h3 class="text-base font-extrabold text-white">Pro / Growth</h3>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-sm bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                  Asistente 24/7 & Transcripción
-                </span>
-              </div>
-              <p class="text-xs text-slate-300 mb-5">
-                Para negocios en crecimiento que quieren contestar más rápido y no dejar escapar ningún cliente. Incluye todo lo de Starter.
-              </p>
-
-              <div class="mb-6">
-                <div class="flex items-baseline gap-1">
-                  <span class="text-3xl sm:text-4xl font-extrabold text-white">US$ 99</span>
-                  <span class="text-xs text-slate-400 font-medium">/ mes</span>
-                </div>
-                <p class="text-[11px] text-emerald-400/90 font-medium mt-1">o US$ 990 al año (2 meses gratis)</p>
-              </div>
-
-              <div class="space-y-2.5 text-xs text-slate-200 mb-8 border-t border-white/8 pt-5">
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Hasta <strong>6 Asesores</strong> (+US$ 12 usuario extra)</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span class="text-emerald-300 font-bold">Asistente de IA 24/7 (opcional) + Copiloto</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span class="text-emerald-300 font-bold">Transcripción de Audios de WhatsApp</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Multicanal: <strong>WhatsApp + Instagram + Messenger</strong></span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Catálogo / WooCommerce en vivo y cotizador</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Alertas cromáticas de tiempo de espera (SLA)</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>SMS con tus clientes (cargos de operador aparte)</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Leads de Meta Ads directo a tu embudo</span>
-                </div>
-              </div>
-            </div>
-
+          <div class="mt-8 flex flex-col sm:flex-row gap-2.5">
             <a
               href={whatsappDemoUrl}
               target="_blank"
               rel="noreferrer"
-              class="w-full py-3.5 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all text-center block shadow-lg shadow-emerald-500/20 active:scale-[0.98] cursor-pointer"
+              class="flex-1 py-3.5 rounded-xl text-sm font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all text-center shadow-lg shadow-emerald-500/20 active:scale-[0.98]"
             >
-              Comenzar con Pro
+              Solicitar demostración
             </a>
-          </div>
-
-          <!-- PLAN BUSINESS / SCALE -->
-          <div class="rounded-2xl bg-brand-card border border-white/10 p-6 flex flex-col justify-between hover:border-white/20 transition-all">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="text-base font-extrabold text-white">Business / Scale</h3>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-sm bg-violet-500/15 text-violet-300 border border-violet-500/30">
-                  Grandes Equipos
-                </span>
-              </div>
-              <p class="text-xs text-slate-400 mb-5">
-                Para empresas con equipos amplios, múltiples sucursales y alta demanda omnicanal. Incluye todo lo de Pro.
-              </p>
-
-              <div class="mb-6">
-                <div class="flex items-baseline gap-1">
-                  <span class="text-3xl sm:text-4xl font-extrabold text-white">US$ 199</span>
-                  <span class="text-xs text-slate-400 font-medium">/ mes</span>
-                </div>
-                <p class="text-[11px] text-slate-500 mt-1">o US$ 1,990 al año (2 meses gratis)</p>
-              </div>
-
-              <div class="space-y-2.5 text-xs text-slate-300 mb-8 border-t border-white/8 pt-5">
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Hasta <strong>15 Asesores</strong> incluidos</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span><strong>Hasta 2 Líneas de WhatsApp</strong> simultáneas</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Moderación de Comentarios (IG, FB, TikTok)</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Reseñas de Google Business con IA</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Community Manager con IA y Onboarding VIP</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Integraciones con tus herramientas (CRM, anuncios, tienda), activadas a pedido</span>
-                </div>
-              </div>
-            </div>
-
             <a
-              href={whatsapp("Hola, me interesa el Plan Business de PymsFlow.")}
-              target="_blank"
-              rel="noreferrer"
-              class="w-full py-3 rounded-xl text-xs font-extrabold bg-[#1E293B] hover:bg-[#334155] text-slate-200 border border-white/10 hover:border-white/20 transition-all text-center block cursor-pointer"
+              href="/herramientas/prueba-asistente-ia"
+              class="flex-1 py-3.5 rounded-xl text-sm font-bold bg-white/5 hover:bg-white/10 text-white border border-white/10 transition-all text-center"
             >
-              Elegir Business
+              Probar el asistente gratis
             </a>
           </div>
         </div>
+
+        <!-- Extras -->
+        <div class="max-w-xl mx-auto mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+          <div class="rounded-xl border border-white/8 bg-brand-card p-4">
+            <p class="text-[11px] text-slate-400">Configuración asistida</p>
+            <p class="mt-1 text-base font-extrabold text-white">US$ 99</p>
+            <p class="text-[10px] text-slate-500">pago único · incluida en el plan anual</p>
+          </div>
+          <div class="rounded-xl border border-white/8 bg-brand-card p-4">
+            <p class="text-[11px] text-slate-400">Usuario adicional</p>
+            <p class="mt-1 text-base font-extrabold text-white">US$ 9</p>
+            <p class="text-[10px] text-slate-500">al mes</p>
+          </div>
+          <div class="rounded-xl border border-white/8 bg-brand-card p-4">
+            <p class="text-[11px] text-slate-400">Número adicional de WhatsApp</p>
+            <p class="mt-1 text-base font-extrabold text-white">US$ 15</p>
+            <p class="text-[10px] text-slate-500">al mes</p>
+          </div>
+        </div>
+
+        <p class="max-w-xl mx-auto mt-5 text-[11px] leading-relaxed text-slate-500 text-center">
+          Las respuestas de IA están incluidas con uso razonable: el plan cubre el uso normal de una pyme (alrededor de
+          1,500 respuestas al mes); si tu volumen es mucho mayor, te proponemos un plan a tu medida. Responder a quien te
+          escribe no tiene costo de mensajería; las conversaciones que inicias tú con plantillas de WhatsApp las cobra Meta
+          según su tarifa. Impuestos aplicables aparte. ¿Prefieres correo? Escríbenos a
+          <a href="mailto:info@webpyms.com" class="underline hover:text-emerald-400">info@webpyms.com</a>.
+        </p>
       </div>
     </section>
 
@@ -782,7 +672,7 @@ const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostració
             <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </summary>
           <div class="px-4.5 pb-4.5 pt-1 text-xs text-slate-400 leading-relaxed border-t border-white/5 bg-slate-950/40">
-            Sí. La plataforma está en español y los planes se cobran en dólares. No depende de WhatsApp: puedes captar clientes con tu página web, formularios de Meta Ads y Google, y atenderlos por SMS, correo, Instagram, Messenger o formulario web. Si tus clientes usan WhatsApp, lo conectas con la API oficial como un canal más.
+            Sí. La plataforma está en español y el plan se cobra en dólares. No depende de WhatsApp: puedes captar clientes con tu página web, formularios de Meta Ads y Google, y atenderlos por SMS, correo, Instagram, Messenger o formulario web. Si tus clientes usan WhatsApp, lo conectas con la API oficial como un canal más.
           </div>
         </details>
 
@@ -792,7 +682,7 @@ const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostració
             <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </summary>
           <div class="px-4.5 pb-4.5 pt-1 text-xs text-slate-400 leading-relaxed border-t border-white/5 bg-slate-950/40">
-            Sí, desde el plan Pro. Los SMS se usan para contestar a clientes que te escribieron o que aceptaron recibir tus mensajes. En Estados Unidos la ley exige ese consentimiento, y los operadores piden registrar tu negocio y el tipo de mensajes que enviarás (registro A2P 10DLC). Te ayudamos con ese registro para que tus mensajes no sean bloqueados. No es una herramienta para enviar SMS masivos a listas compradas.
+            Sí. Los SMS se usan para contestar a clientes que te escribieron o que aceptaron recibir tus mensajes. En Estados Unidos la ley exige ese consentimiento, y los operadores piden registrar tu negocio y el tipo de mensajes que enviarás (registro A2P 10DLC). Te ayudamos con ese registro para que tus mensajes no sean bloqueados. No es una herramienta para enviar SMS masivos a listas compradas.
           </div>
         </details>
 
