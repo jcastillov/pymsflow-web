@@ -8,7 +8,7 @@ interface Props {
 
 const {
   title = "PymsFlow — Sistema para Captar y Dar Seguimiento a Clientes",
-  description = "Que no se te escape ningún cliente: capta leads desde tu web, Google y redes, atiéndelos en una sola bandeja (WhatsApp, SMS, Instagram, Messenger, correo, formularios) y da seguimiento a cada venta. En español, para negocios latinos en EE.UU. y Latinoamérica.",
+  description = "Que no se te escape ningún cliente: capta leads desde tu web, Google y redes, atiéndelos en una sola bandeja (WhatsApp, Instagram, Facebook y formularios), con tus reseñas de Google y da seguimiento a cada venta. En español, para negocios latinos en EE.UU. y Latinoamérica.",
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -69,20 +69,14 @@ const GA_ID = "G-WSD3H4WLYM";
         "offers": [
           {
             "@type": "Offer",
-            "name": "Starter",
-            "price": "49.00",
+            "name": "PymsFlow Business (mensual)",
+            "price": "59.00",
             "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
-            "name": "Pro / Growth",
-            "price": "99.00",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Business / Scale",
-            "price": "199.00",
+            "name": "PymsFlow Business (anual)",
+            "price": "590.00",
             "priceCurrency": "USD"
           }
         ],
