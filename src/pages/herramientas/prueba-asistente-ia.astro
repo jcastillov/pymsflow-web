@@ -1,0 +1,317 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = "Chatbot de WhatsApp con IA: pruébalo gratis con tu sitio web | PymsFlow";
+const description =
+  "Escribe la web de tu negocio y conversa con un asistente de IA que responde como lo haría con tus clientes en WhatsApp: con tus servicios, zonas y preguntas frecuentes. Gratis y sin registro.";
+
+// API del CRM y clave pública del widget de Cloudflare Turnstile (la secreta está en el servidor)
+const API = "https://app.pymsflow.com";
+const TURNSTILE_SITE_KEY = "0x4AAAAAAGYVfPMG2sErb_nP";
+
+const suggestions = ["¿Cuánto cuesta?", "¿Trabajan en mi zona?", "Quiero una cotización", "Quiero hablar con una persona"];
+
+const faqs = [
+  {
+    q: "¿Qué es un chatbot de WhatsApp con IA?",
+    a: "Es un asistente que responde los mensajes de tus clientes en WhatsApp con la información de tu negocio, a cualquier hora. A diferencia de un menú de opciones, entiende lo que escribe el cliente y le contesta con sus propias palabras.",
+  },
+  {
+    q: "¿De dónde saca la información?",
+    a: "En esta prueba, solo de tu sitio web: lee la página de inicio y algunas internas (servicios, nosotros, contacto, preguntas). En PymsFlow además completas la información que tu web no dice, como precios, horario o formas de pago.",
+  },
+  {
+    q: "¿Inventa precios o promete cosas?",
+    a: "No debe: tiene reglas para usar solo tu información, no dar precios que no tengas publicados, no confirmar citas ni fechas, y pasarte el chat cuando el cliente pide una persona o hay un reclamo.",
+  },
+  {
+    q: "¿Guardan mi información?",
+    a: "No. La prueba usa solo lo público de tu sitio, no se guarda en ninguna base de datos y se borra a los 30 minutos.",
+  },
+  {
+    q: "¿Cómo lo pongo en mi WhatsApp?",
+    a: "Con PymsFlow se conecta a tu número de WhatsApp Business (puedes seguir usando la app en tu teléfono), y también a Instagram y Facebook. Escríbenos y te lo dejamos funcionando.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+  {TURNSTILE_SITE_KEY && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] max-w-full h-[480px] bg-linear-to-b from-emerald-500/10 via-violet-500/5 to-transparent blur-[140px] pointer-events-none -z-10"></div>
+
+  <header class="border-b border-white/8 bg-brand-dark/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-linear-to-tr from-emerald-500 to-teal-400 p-0.5 flex items-center justify-center">
+          <span class="w-full h-full bg-[#090D16] rounded-[7px] flex items-center justify-center">
+            <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>
+          </span>
+        </span>
+        <span class="text-sm font-extrabold text-white">PymsFlow</span>
+      </a>
+      <a href="/" class="text-xs font-bold text-slate-300 hover:text-emerald-400 transition-colors">Conoce PymsFlow →</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14" data-api={API} data-sitekey={TURNSTILE_SITE_KEY} id="demo-root">
+    <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Prueba gratis · sin registro</p>
+    <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+      Prueba un asistente de IA para el WhatsApp de tu negocio
+    </h1>
+    <p class="mt-3 max-w-2xl text-sm sm:text-base text-slate-300">
+      Escribe el nombre y la web de tu negocio. Nuestra IA la lee y te responde como lo haría con tus clientes, con tus
+      servicios, tus zonas y tus preguntas frecuentes.
+    </p>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+      <!-- Paso 1: el negocio -->
+      <form id="demo-form" class="rounded-2xl border border-white/8 bg-brand-card p-5 sm:p-6 space-y-4 h-fit" novalidate>
+        <div>
+          <label for="demo-name" class="block text-xs font-bold text-slate-300">Nombre del negocio</label>
+          <input id="demo-name" required maxlength="80" autocomplete="organization" placeholder="Fumigaciones del Este"
+            class="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950 px-3 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none" />
+        </div>
+        <div>
+          <label for="demo-url" class="block text-xs font-bold text-slate-300">Sitio web</label>
+          <input id="demo-url" required maxlength="300" inputmode="url" autocomplete="url" placeholder="minegocio.com"
+            class="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950 px-3 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none" />
+        </div>
+        <div id="demo-turnstile" class="min-h-[65px]"></div>
+        <button id="demo-start" type="submit"
+          class="w-full rounded-xl bg-emerald-500 px-4 py-3 text-sm font-extrabold text-slate-950 hover:bg-emerald-400 disabled:opacity-50 disabled:cursor-wait transition-colors">
+          Crear mi asistente
+        </button>
+        <p id="demo-form-status" class="text-[12px] text-slate-400" aria-live="polite"></p>
+        <p class="text-[11px] text-slate-500">
+          Usa solo lo público de tu sitio. No guardamos nada: el asistente se borra a los 30 minutos.
+        </p>
+
+        <div id="demo-gaps" class="hidden rounded-xl border border-amber-500/25 bg-amber-500/8 p-3">
+          <p class="text-[11px] font-bold text-amber-200">Lo que tus clientes preguntan y tu web no dice</p>
+          <ul id="demo-gaps-list" class="mt-1.5 list-disc pl-4 space-y-0.5 text-[11px] text-amber-100/90"></ul>
+          <p class="mt-2 text-[11px] text-slate-400">En PymsFlow lo completas una vez y el asistente lo responde siempre.</p>
+        </div>
+      </form>
+
+      <!-- Paso 2: la conversación -->
+      <section class="rounded-2xl border border-white/8 bg-[#0b141a] flex flex-col h-[560px] overflow-hidden" aria-label="Conversación de prueba">
+        <div class="flex items-center gap-3 border-b border-white/8 bg-[#1f2c34] px-4 py-3">
+          <span class="w-9 h-9 rounded-full bg-emerald-600/80 flex items-center justify-center text-sm font-extrabold text-white" id="demo-avatar">?</span>
+          <div class="min-w-0">
+            <p id="demo-title" class="truncate text-sm font-bold text-white">Tu negocio</p>
+            <p id="demo-sub" class="text-[11px] text-slate-400">Crea tu asistente para empezar</p>
+          </div>
+        </div>
+        <div id="demo-chat" class="flex-1 overflow-y-auto space-y-2 px-3 py-4" aria-live="polite"></div>
+        <div id="demo-suggest" class="hidden flex-wrap gap-1.5 px-3 pb-2">
+          {suggestions.map((s) => (
+            <button type="button" class="demo-suggestion rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-200 hover:border-emerald-500/50" data-text={s}>{s}</button>
+          ))}
+        </div>
+        <form id="demo-send" class="flex gap-2 border-t border-white/8 bg-[#1f2c34] p-2.5">
+          <input id="demo-message" disabled maxlength="500" placeholder="Escribe como si fueras un cliente…" aria-label="Mensaje"
+            class="min-w-0 flex-1 rounded-full bg-[#2a3942] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none disabled:opacity-50" />
+          <button id="demo-send-btn" type="submit" disabled aria-label="Enviar"
+            class="shrink-0 w-10 h-10 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center disabled:opacity-40">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2z" /></svg>
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <!-- CTA contextual -->
+    <section class="mt-10 rounded-2xl border border-emerald-500/25 bg-linear-to-br from-emerald-500/10 to-violet-500/5 p-6 sm:p-8">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white">¿Te gustó cómo responde? Ponlo en tu WhatsApp.</h2>
+      <p class="mt-2 max-w-3xl text-sm text-slate-300">
+        Con PymsFlow, este asistente atiende tu WhatsApp, Instagram y Facebook a cualquier hora, te pasa los clientes
+        listos para comprar y te deja todo en una sola bandeja con el seguimiento de cada venta.
+      </p>
+      <a id="demo-cta" href="https://wa.me/18498533969?text=Hola%2C%20prob%C3%A9%20el%20asistente%20de%20IA%20y%20quiero%20ponerlo%20en%20el%20WhatsApp%20de%20mi%20negocio."
+        target="_blank" rel="noopener noreferrer"
+        class="mt-5 inline-block rounded-xl bg-emerald-500 px-5 py-3 text-center text-sm font-extrabold text-slate-950 hover:bg-emerald-400 transition-colors">
+        Quiero este asistente en mi WhatsApp
+      </a>
+    </section>
+
+    <section class="mt-12 max-w-3xl">
+      <h2 class="text-xl font-extrabold text-white">Preguntas frecuentes</h2>
+      <div class="mt-4 divide-y divide-white/8 border-y border-white/8">
+        {faqs.map((f) => (
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-slate-100">
+              {f.q}
+              <span class="text-emerald-400 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-2 text-sm text-slate-400">{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-slate-400">
+        ¿Necesitas primero un enlace para que te escriban? Usa el
+        <a href="/herramientas/generador-link-whatsapp" class="text-emerald-400 underline hover:text-emerald-300">generador de link de WhatsApp con QR</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/8 bg-[#05070A] py-8 text-center text-[11px] text-slate-500">
+    <a href="/" class="hover:text-emerald-400">PymsFlow</a> · Potenciado por Webpyms SRL · WhatsApp es una marca de Meta Platforms; esta herramienta no está afiliada a Meta.
+  </footer>
+</Layout>
+
+<script>
+  type TurnstileApi = { render: (el: HTMLElement, opts: Record<string, unknown>) => string; reset: (id?: string) => void };
+
+  const root = document.getElementById("demo-root")!;
+  const API = root.dataset.api!;
+  const siteKey = root.dataset.sitekey || "";
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>("demo-form");
+  const nameInput = $<HTMLInputElement>("demo-name");
+  const urlInput = $<HTMLInputElement>("demo-url");
+  const startBtn = $<HTMLButtonElement>("demo-start");
+  const formStatus = $<HTMLParagraphElement>("demo-form-status");
+  const chat = $<HTMLDivElement>("demo-chat");
+  const sendForm = $<HTMLFormElement>("demo-send");
+  const messageInput = $<HTMLInputElement>("demo-message");
+  const sendBtn = $<HTMLButtonElement>("demo-send-btn");
+  const suggest = $<HTMLDivElement>("demo-suggest");
+  const cta = $<HTMLAnchorElement>("demo-cta");
+
+  const track = (name: string, params: Record<string, string | number> = {}) =>
+    (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.("event", name, params);
+
+  let demoId = "";
+  let busy = false;
+  let turnstileToken = "";
+  let widgetId: string | undefined;
+
+  // Turnstile se dibuja cuando carga su script (async)
+  function renderTurnstile() {
+    const ts = (window as unknown as { turnstile?: TurnstileApi }).turnstile;
+    if (!siteKey || widgetId !== undefined) return;
+    if (!ts) return void setTimeout(renderTurnstile, 300);
+    widgetId = ts.render($("demo-turnstile"), {
+      sitekey: siteKey,
+      language: "es",
+      theme: "dark",
+      callback: (t: string) => (turnstileToken = t),
+      "expired-callback": () => (turnstileToken = ""),
+    });
+  }
+  renderTurnstile();
+
+  /** Burbuja del chat. Siempre textContent: la respuesta de la IA nunca se interpreta como HTML */
+  function bubble(text: string, who: "user" | "bot" | "notice") {
+    const row = document.createElement("div");
+    row.className = who === "user" ? "flex justify-end" : who === "bot" ? "flex justify-start" : "flex justify-center";
+    const b = document.createElement("div");
+    b.className =
+      who === "user"
+        ? "max-w-[80%] rounded-lg rounded-tr-none bg-[#005c4b] px-3 py-2 text-sm text-white whitespace-pre-wrap break-words"
+        : who === "bot"
+          ? "max-w-[80%] rounded-lg rounded-tl-none bg-[#1f2c34] px-3 py-2 text-sm text-slate-100 whitespace-pre-wrap break-words"
+          : "max-w-[90%] rounded-lg bg-amber-500/15 border border-amber-500/30 px-3 py-1.5 text-center text-[11px] text-amber-100";
+    b.textContent = text;
+    row.appendChild(b);
+    chat.appendChild(row);
+    chat.scrollTop = chat.scrollHeight;
+    return b;
+  }
+
+  async function post(path: string, body: unknown) {
+    const r = await fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || "Algo salió mal. Inténtalo de nuevo.");
+    return data;
+  }
+
+  function setLeft(n: number) {
+    $("demo-sub").textContent = n > 0 ? `Asistente de prueba · te quedan ${n} mensajes` : "Prueba terminada";
+    const open = n > 0;
+    messageInput.disabled = sendBtn.disabled = !open;
+    suggest.classList.toggle("hidden", !open);
+    suggest.classList.toggle("flex", open);
+    if (!open) bubble("Llegaste al final de la prueba. Para ponerlo en tu WhatsApp, escríbenos con el botón de abajo.", "notice");
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    const businessName = nameInput.value.trim();
+    const url = urlInput.value.trim();
+    if (businessName.length < 2 || !url) return void (formStatus.textContent = "Escribe el nombre y la web de tu negocio.");
+    if (siteKey && !turnstileToken) return void (formStatus.textContent = "Completa la verificación de arriba.");
+    busy = true;
+    startBtn.disabled = true;
+    startBtn.textContent = "Leyendo tu sitio…";
+    formStatus.textContent = "Puede tardar hasta un minuto: leemos varias páginas de tu web.";
+    try {
+      const d = await post("/api/public/demo-assistant", { businessName, url, turnstileToken });
+      demoId = d.id;
+      chat.replaceChildren();
+      $("demo-title").textContent = d.businessName;
+      $("demo-avatar").textContent = d.businessName.charAt(0).toUpperCase();
+      bubble(`Leímos ${d.pagesRead} ${d.pagesRead === 1 ? "página" : "páginas"} de tu sitio. Escribe como si fueras un cliente.`, "notice");
+      if (d.greeting) bubble(d.greeting, "bot");
+      const gaps: string[] = d.gaps || [];
+      $("demo-gaps-list").replaceChildren(...gaps.map((g) => Object.assign(document.createElement("li"), { textContent: g })));
+      $("demo-gaps").classList.toggle("hidden", gaps.length === 0);
+      formStatus.textContent = "Listo. Prueba con las preguntas de tus clientes.";
+      startBtn.textContent = "Crear otro asistente";
+      cta.href =
+        "https://wa.me/18498533969?text=" +
+        encodeURIComponent(`Hola, probé el asistente de IA con mi sitio ${url} y quiero ponerlo en el WhatsApp de ${businessName}.`);
+      setLeft(d.messagesLeft);
+      // En el celular el chat queda debajo del formulario
+      if (window.innerWidth < 1024) chat.closest("section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      else messageInput.focus();
+      track("crear_asistente");
+    } catch (err) {
+      formStatus.textContent = (err as Error).message;
+      startBtn.textContent = "Crear mi asistente";
+    } finally {
+      busy = false;
+      startBtn.disabled = false;
+      turnstileToken = "";
+      const ts = (window as unknown as { turnstile?: TurnstileApi }).turnstile;
+      if (widgetId !== undefined) ts?.reset(widgetId);
+    }
+  });
+
+  async function send(text: string) {
+    if (!demoId || busy || !text.trim()) return;
+    busy = true;
+    sendBtn.disabled = true;
+    bubble(text, "user");
+    messageInput.value = "";
+    const typing = bubble("escribiendo…", "bot");
+    try {
+      const d = await post(`/api/public/demo-assistant/${demoId}/messages`, { message: text });
+      typing.textContent = d.reply;
+      if (d.notice) bubble(d.notice, "notice");
+      track("mensaje_asistente", { restantes: d.messagesLeft });
+      setLeft(d.messagesLeft);
+    } catch (err) {
+      typing.parentElement?.remove();
+      bubble((err as Error).message, "notice");
+      sendBtn.disabled = false;
+    } finally {
+      busy = false;
+      if (!messageInput.disabled) messageInput.focus();
+    }
+  }
+
+  sendForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    send(messageInput.value);
+  });
+  document.querySelectorAll<HTMLButtonElement>(".demo-suggestion").forEach((b) => b.addEventListener("click", () => send(b.dataset.text || "")));
+</script>
