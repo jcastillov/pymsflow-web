@@ -8,6 +8,23 @@
   --color-brand-violet: #8b5cf6;
 }
 
+/* Legibilidad: tamaños mínimos y mejor contraste del texto secundario sobre fondo oscuro */
+.text-\[9px\] {
+  font-size: 11px;
+}
+.text-\[10px\] {
+  font-size: 11.5px;
+}
+.text-\[11px\] {
+  font-size: 12px;
+}
+.text-slate-400 {
+  color: #a9b6c9;
+}
+.text-slate-500 {
+  color: #8d9bb0;
+}
+
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still

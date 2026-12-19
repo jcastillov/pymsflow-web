@@ -1,0 +1,59 @@
+---
+import { pilares } from '../../data/site';
+---
+
+<!-- PROPUESTA DE VALOR -->
+<section id="funcionalidades" class="py-20 border-t border-white/8 bg-[#090D16]/50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <h2 class="text-xs font-bold text-emerald-400 tracking-wider uppercase">La solución</h2>
+      <p class="mt-2 text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Cada conversación, convertida en una oportunidad de venta
+      </p>
+      <p class="mt-3 text-sm text-slate-400">
+        PymsFlow conecta tus canales, atiende con IA y ordena tu proceso de ventas para que tú te dediques a cerrar.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {pilares.map((p) => (
+        <div class={`p-6 rounded-2xl bg-[#0F172A]/80 border border-white/8 transition-all ${p.borde}`}>
+          <p class={`text-[11px] font-bold uppercase tracking-wider ${p.texto}`}>{p.lema}</p>
+          <h3 class="mt-1 text-lg font-extrabold text-white">{p.titulo}</h3>
+          <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            {p.puntos.map((t) => (
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 mt-0.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <!-- Control humano -->
+    <div class="mt-12 p-6 rounded-2xl bg-linear-to-r from-emerald-950/40 via-[#0B0F1A] to-slate-900/60 border border-emerald-500/25 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-start gap-4">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-white">Tú decides quién responde: tu equipo, la IA o los dos</h3>
+          <p class="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
+            La IA es opcional. Puedes dejar que tu equipo responda todo, usar el Copiloto para que sugiera respuestas que
+            tu asesor revisa, o dejar que la IA atienda las preguntas frecuentes. En cuanto tu asesor escribe, la IA se
+            hace a un lado. Nunca inventa precios ni confirma pagos, entregas o citas.
+          </p>
+        </div>
+      </div>
+      <a
+        href="#faq"
+        class="px-4 py-2 rounded-lg text-xs font-bold text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-all whitespace-nowrap"
+      >
+        Ver preguntas frecuentes
+      </a>
+    </div>
+  </div>
+</section>
+

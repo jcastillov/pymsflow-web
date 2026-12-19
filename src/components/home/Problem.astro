@@ -1,0 +1,30 @@
+<!-- EL PROBLEMA -->
+<section id="problema" class="py-20 border-t border-white/8">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-2 lg:items-center">
+    <div>
+      <h2 class="text-xs font-bold text-emerald-400 tracking-wider uppercase">El problema</h2>
+      <p class="mt-2 text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        ¿Cuántos clientes estás perdiendo sin darte cuenta?
+      </p>
+      <p class="mt-4 text-sm text-slate-400 leading-relaxed">
+        Conseguir un cliente potencial cuesta dinero. Perderlo por falta de organización cuesta todavía más. Muchas
+        veces el problema no es conseguir más prospectos, sino aprovechar mejor los que ya te escriben.
+      </p>
+    </div>
+    <ul class="space-y-3">
+      {[
+        "Te escriben cuando no puedes responder, y el cliente le compra a quien contestó primero.",
+        "Tus clientes esperan horas por una respuesta, o se quedan sin ella.",
+        "Envías cotizaciones y nadie les da seguimiento.",
+        "Los mensajes están repartidos entre WhatsApp, Instagram, Facebook y tu web.",
+        "Pagas publicidad sin saber cuántos de esos mensajes terminaron en venta.",
+      ].map((t) => (
+        <li class="flex items-start gap-3 rounded-xl border border-white/8 bg-[#0F172A]/80 p-4 text-sm text-slate-200">
+          <svg class="w-5 h-5 mt-px text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+          <span>{t}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+

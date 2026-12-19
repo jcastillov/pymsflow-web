@@ -70,13 +70,13 @@ const GA_ID = "G-WSD3H4WLYM";
           {
             "@type": "Offer",
             "name": "PymsFlow Business (mensual)",
-            "price": "59.00",
+            "price": "99.00",
             "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
             "name": "PymsFlow Business (anual)",
-            "price": "590.00",
+            "price": "990.00",
             "priceCurrency": "USD"
           }
         ],
@@ -123,6 +123,11 @@ const GA_ID = "G-WSD3H4WLYM";
         tag.async = true;
         tag.src = "https://www.googletagmanager.com/gtag/js?id=" + gaId;
         document.head.appendChild(tag);
+        // Clic en cualquier CTA que lleva al formulario de demostración
+        document.addEventListener("click", (e) => {
+          if (e.target instanceof Element && e.target.closest('a[href="#demo"]'))
+            gtag("event", "cta_demo_click", { origen: location.pathname });
+        });
         // Clic hacia el WhatsApp de ventas desde cualquier página (evento clave)
         document.addEventListener("click", (e) => {
           if (e.target instanceof Element && e.target.closest('a[href^="https://wa.me/18498533969"]'))

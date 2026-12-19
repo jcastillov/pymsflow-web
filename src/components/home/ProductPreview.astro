@@ -1,0 +1,208 @@
+<!-- INTERACTIVE DEMO PREVIEW (STITCH UI OBSIDIAN) -->
+<section id="demostracion" class="pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+  <div class="rounded-2xl border border-white/10 bg-brand-card shadow-2xl overflow-hidden p-2 sm:p-4">
+    <!-- Header Mockup -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-3 border-b border-white/8 px-2">
+      <div class="flex items-center gap-2">
+        <div class="flex gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+        </div>
+        <span class="text-[11px] font-mono text-slate-500 ml-2">PymsFlow · Bandeja de clientes, todos los canales (ejemplo ilustrativo)</span>
+      </div>
+
+      <!-- Selector de Casos -->
+      <div class="flex items-center gap-1 bg-[#090D16] p-1 rounded-lg border border-white/5" id="demo-tabs">
+        <button
+          data-tab="audio"
+          class="demo-tab-btn active px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition-all cursor-pointer"
+        >
+          Transcripción de audio
+        </button>
+        <button
+          data-tab="copilot"
+          class="demo-tab-btn px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-400 hover:text-white transition-all cursor-pointer"
+        >
+          Copiloto con IA
+        </button>
+        <button
+          data-tab="catalog"
+          class="demo-tab-btn px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-400 hover:text-white transition-all cursor-pointer"
+        >
+          Stock de tu tienda
+        </button>
+      </div>
+    </div>
+
+    <!-- Interactive Screen Container -->
+    <div class="grid grid-cols-1 md:grid-cols-12 bg-[#090D16] rounded-xl border border-white/5 mt-3 min-h-[380px] overflow-hidden">
+      <!-- Left Queue -->
+      <div class="md:col-span-4 border-r border-white/5 p-3 space-y-2">
+        <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 px-1">
+          <span>Por atender (SLA)</span>
+          <span class="bg-rose-500/20 text-rose-300 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-sm">
+            2 urgentes
+          </span>
+        </div>
+
+        <!-- Chat Card 1 -->
+        <div class="p-2.5 rounded-lg bg-[#1E293B] border-l-2 border-l-emerald-400 text-left">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-white">Carla Rodríguez</span>
+            <span class="text-[10px] font-mono text-rose-400 font-bold">espera 4 min</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-300">
+            <span class="text-[10px] font-mono font-bold text-emerald-400">VOZ</span>
+            <span class="truncate">"Hola, quisiera saber si tienen disponible..."</span>
+          </div>
+          <div class="flex items-center gap-1.5 mt-2">
+            <span class="text-[9px] bg-emerald-500/20 text-emerald-300 px-1 rounded-sm font-bold">WhatsApp</span>
+            <span class="text-[9px] bg-violet-500/20 text-violet-300 px-1 rounded-sm font-bold">Audio IA</span>
+          </div>
+        </div>
+
+        <!-- Chat Card 2: lead de Meta Ads -->
+        <div class="p-2.5 rounded-lg bg-slate-900/60 border border-white/5 opacity-70">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold text-slate-300">Daniel Ortiz</span>
+            <span class="text-[10px] font-mono text-slate-500">2 min</span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">Formulario de tu anuncio: "Remodelación de baño"</p>
+          <div class="flex items-center gap-1.5 mt-1.5">
+            <span class="text-[9px] bg-blue-500/20 text-blue-300 px-1 rounded-sm font-bold">Meta Ads</span>
+            <span class="text-[9px] bg-emerald-500/20 text-emerald-300 px-1 rounded-sm font-bold">Lead nuevo</span>
+          </div>
+        </div>
+
+        <!-- Chat Card 3 -->
+        <div class="p-2.5 rounded-lg bg-slate-900/60 border border-white/5 opacity-70">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold text-slate-300">Lucía Torres</span>
+            <span class="text-[10px] font-mono text-slate-500">25 min</span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">"Vi su anuncio, ¿me pueden dar el precio?"</p>
+          <div class="flex items-center gap-1.5 mt-1.5">
+            <span class="text-[9px] bg-sky-500/20 text-sky-300 px-1 rounded-sm font-bold">Messenger</span>
+            <span class="text-[9px] bg-amber-500/20 text-amber-300 px-1 rounded-sm font-bold">Precio</span>
+          </div>
+        </div>
+
+        <!-- Chat Card 4 -->
+        <div class="p-2.5 rounded-lg bg-slate-900/60 border border-white/5 opacity-70">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold text-slate-300">Marcos Peña</span>
+            <span class="text-[10px] font-mono text-slate-500">18 min</span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">"Necesito una cotización para el trabajo en mi local..."</p>
+          <div class="flex items-center gap-1.5 mt-1.5">
+            <span class="text-[9px] bg-blue-500/20 text-blue-300 px-1 rounded-sm font-bold">Formulario web</span>
+            <span class="text-[9px] bg-amber-500/20 text-amber-300 px-1 rounded-sm font-bold">Cotización</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Chat Demo -->
+      <div class="md:col-span-8 p-4 flex flex-col justify-between bg-linear-to-b from-[#090D16] to-[#0B0F1A]">
+        <div class="space-y-3">
+          <!-- Incoming Message Bubble -->
+          <div class="flex flex-col items-start max-w-md">
+            <div class="bg-[#1E293B] border border-white/10 p-3 rounded-2xl rounded-tl-xs text-xs text-slate-200 space-y-1.5 shadow-xs">
+              <div class="flex items-center gap-2 text-emerald-400 font-mono text-[10px] font-bold">
+                <span>▶ 0:42</span>
+                <div class="h-1.5 w-24 bg-emerald-500/30 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-400 w-3/4 rounded-full"></div>
+                </div>
+                <span>Nota de Voz</span>
+              </div>
+
+              <!-- Transcripción automática -->
+              <div class="p-2 rounded-sm bg-slate-950/60 border border-emerald-500/30 text-[11px] text-emerald-200">
+                <span class="font-bold text-emerald-400">Transcripción IA: </span>
+                "Buenas tardes, quisiera saber si tienen disponible el producto que vi en Instagram y cuánto cuesta con el envío a Miami."
+              </div>
+            </div>
+            <span class="text-[9px] text-slate-500 mt-1 ml-1">11:42 AM · Recibido vía WhatsApp</span>
+          </div>
+
+          <!-- Copilot Action Preview -->
+          <div id="demo-content-copilot" class="hidden p-3 rounded-xl bg-violet-950/30 border border-violet-500/40 text-xs">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-violet-300 font-bold flex items-center gap-1.5 text-[11px]">
+                Sugerencia de respuesta (Copiloto)
+              </span>
+              <span class="text-[10px] text-violet-400/80 font-mono">modo copiloto: tu asesor la revisa y la envía</span>
+            </div>
+            <p class="text-[11px] text-slate-200 italic">
+              "¡Hola Carla! Sí, ese producto está disponible por US$ 24.99. El envío a Miami cuesta US$ 6 y es gratis desde US$ 75. Puedes pedirlo aquí: tutienda.com/producto"
+            </p>
+          </div>
+
+          <!-- WooCommerce Stock Preview -->
+          <div id="demo-content-catalog" class="hidden p-3 rounded-xl bg-cyan-950/30 border border-cyan-500/40 text-xs">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-cyan-300 font-bold flex items-center gap-1.5 text-[11px]">
+                Consultado en tu tienda WooCommerce
+              </span>
+              <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded-sm font-mono font-bold">
+                En existencia
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-300">
+              Precio, existencia y enlace salen de tu tienda en el momento de responder: US$ 24.99. La IA nunca inventa precios ni productos.
+            </p>
+          </div>
+        </div>
+
+        <!-- Chat Input Mockup -->
+        <div class="mt-4 pt-3 border-t border-white/8 flex items-center gap-2">
+          <input
+            readonly
+            value="Escribe una respuesta o usa / para plantillas..."
+            class="flex-1 bg-[#090D16] border border-white/10 rounded-lg px-3 py-2 text-xs text-slate-400 cursor-not-allowed"
+          />
+          <button
+            type="button"
+            class="px-3.5 py-2 rounded-lg bg-emerald-500 text-slate-950 font-bold text-xs flex items-center gap-1"
+          >
+            <span>Enviar</span>
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script is:inline>
+  // Tab switcher para el simulador interactivo de demo
+  const tabButtons = document.querySelectorAll('.demo-tab-btn');
+  const copilotContent = document.getElementById('demo-content-copilot');
+  const catalogContent = document.getElementById('demo-content-catalog');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.getAttribute('data-tab');
+      
+      tabButtons.forEach(b => {
+        b.classList.remove('bg-emerald-500/20', 'text-emerald-300', 'border', 'border-emerald-500/30');
+        b.classList.add('text-slate-400');
+      });
+
+      btn.classList.add('bg-emerald-500/20', 'text-emerald-300', 'border', 'border-emerald-500/30');
+      btn.classList.remove('text-slate-400');
+
+      if (tab === 'copilot') {
+        copilotContent?.classList.remove('hidden');
+        catalogContent?.classList.add('hidden');
+      } else if (tab === 'catalog') {
+        catalogContent?.classList.remove('hidden');
+        copilotContent?.classList.add('hidden');
+      } else {
+        copilotContent?.classList.add('hidden');
+        catalogContent?.classList.add('hidden');
+      }
+    });
+  });
+</script>

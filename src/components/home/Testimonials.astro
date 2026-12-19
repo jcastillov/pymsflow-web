@@ -1,0 +1,36 @@
+---
+/**
+ * Testimonios reales de clientes.
+ * PENDIENTE: no hay testimonios con permiso de publicación todavía. Mientras la lista esté vacía,
+ * la sección no se muestra. No agregar testimonios, nombres, logos ni cifras inventados.
+ * Formato: { cita: "…", nombre: "…", cargo: "…", empresa: "…" }
+ */
+interface Testimonio {
+  cita: string;
+  nombre: string;
+  cargo: string;
+  empresa: string;
+}
+const testimonios: Testimonio[] = [];
+---
+
+{
+  testimonios.length > 0 && (
+    <section id="testimonios" class="py-20 border-t border-white/8 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-xs font-bold text-emerald-400 tracking-wider uppercase">Clientes</h2>
+        <p class="mt-2 text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Lo que dicen quienes ya lo usan</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {testimonios.map((t) => (
+          <figure class="p-6 rounded-2xl bg-brand-card border border-white/10">
+            <blockquote class="text-sm text-slate-200 leading-relaxed">“{t.cita}”</blockquote>
+            <figcaption class="mt-4 text-xs text-slate-400">
+              <span class="font-bold text-white">{t.nombre}</span> · {t.cargo}, {t.empresa}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )
+}
