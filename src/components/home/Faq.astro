@@ -1,0 +1,129 @@
+---
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "¿Sirve para mi negocio en Estados Unidos?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Sí. La plataforma está en español y el plan se cobra en dólares. No depende de WhatsApp: puedes captar clientes con tu página web, formularios de Meta Ads y Google, y atenderlos por Instagram, Facebook Messenger o formulario web. Si tus clientes usan WhatsApp, lo conectas con la API oficial como un canal más.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Voy a perder el WhatsApp en mi teléfono personal o de la empresa?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Para nada. Con la API oficial de WhatsApp en modo coexistencia sigues usando la app WhatsApp Business en tu celular con el mismo número, y todo se sincroniza con tu equipo.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Qué pasa si uso un canal o una herramienta que no veo listada?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Los canales e integraciones se activan a pedido: nos dices cuáles usa tu negocio y los conectamos. Así no pagas por lo que no necesitas y empezamos por lo que más te ayuda a vender.",
+      },
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+
+<!-- FAQ ACCORDION -->
+<section id="faq" class="py-20 border-t border-white/8 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="text-center max-w-xl mx-auto mb-12">
+    <h2 class="text-xs font-bold text-emerald-400 tracking-wider uppercase">Resolvemos tus Dudas</h2>
+    <p class="mt-2 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+      Preguntas Frecuentes
+    </p>
+  </div>
+
+  <div class="space-y-3">
+    <details class="rounded-xl border border-white/8 bg-brand-card overflow-hidden group">
+      <summary class="w-full text-left p-4.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/2 text-xs sm:text-sm font-bold text-white list-none">
+        <span>¿Sirve para mi negocio en Estados Unidos?</span>
+        <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="px-4.5 pb-4.5 pt-1 text-xs text-slate-400 leading-relaxed border-t border-white/5 bg-slate-950/40">
+        Sí. La plataforma está en español y el plan se cobra en dólares. No depende de WhatsApp: puedes captar clientes con tu página web, formularios de Meta Ads y Google, y atenderlos por Instagram, Facebook Messenger o formulario web. Si tus clientes usan WhatsApp, lo conectas con la API oficial como un canal más.
+      </div>
+    </details>
+
+
+
+    <details class="rounded-xl border border-white/[0.08] bg-[#0B0F1A] overflow-hidden group">
+      <summary class="w-full text-left p-4.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.02] text-xs sm:text-sm font-bold text-white list-none">
+        <span>¿Hay costos aparte del plan?</span>
+        <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="px-4.5 pb-4.5 pt-1 text-xs text-slate-400 leading-relaxed border-t border-white/5 bg-slate-950/40">
+        El plan cubre la plataforma, tus asesores y los contactos ilimitados. Lo que cobra Meta por WhatsApp se paga según tu uso, directamente a tu cuenta de WhatsApp: las primeras 1,000 respuestas a tus clientes de cada mes son gratis por número; las siguientes y los mensajes que inicias con plantillas, según la tarifa vigente de Meta en tu país. No les agregamos recargo y te explicamos de antemano cuánto esperar según tu volumen.
+      </div>
+    </details>
+
+    <details class="rounded-xl border border-white/8 bg-brand-card overflow-hidden group">
+      <summary class="w-full text-left p-4.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/2 text-xs sm:text-sm font-bold text-white list-none">
+        <span>¿Qué pasa si uso un canal o una herramienta que no veo listada?</span>
+        <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="px-4.5 pb-4.5 pt-1 text-xs text-slate-400 leading-relaxed border-t border-white/5 bg-slate-950/40">
+        Los canales e integraciones se activan a pedido: nos dices cuáles usa tu negocio y los conectamos. Así no pagas por lo que no necesitas y empezamos por lo que más te ayuda a vender.
+      </div>
+    </details>
+
+    <details class="rounded-xl border border-white/8 bg-brand-card overflow-hidden group">
+      <summary class="w-full text-left p-4.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/2 text-xs sm:text-sm font-bold text-white list-none">
+        <span>¿Voy a perder el control de la comunicación con mis clientes?</span>
+        <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="px-4.5 pb-4.5 pt-1 text-xs text-slate-400 leading-relaxed border-t border-white/5 bg-slate-950/40">
+        No. Tú decides cuánto interviene la IA: puedes dejar que tu equipo responda todo, usar el Copiloto para que sugiera respuestas que tu asesor revisa, o dejar que la IA atienda las preguntas frecuentes (precios y existencias de tu tienda, envíos, horarios) con datos de tu negocio. Cuando el cliente envía un comprobante de pago, hace un reclamo o pide hablar con una persona, el chat pasa a tu asesor. Y en cuanto tu asesor escribe en un chat, la IA se hace a un lado. En redes sociales nada se publica sin tu aprobación previa.
+      </div>
+    </details>
+
+    <details class="rounded-xl border border-white/8 bg-brand-card overflow-hidden group">
+      <summary class="w-full text-left p-4.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/2 text-xs sm:text-sm font-bold text-white list-none">
+        <span>¿Voy a perder el WhatsApp en mi teléfono personal o de la empresa?</span>
+        <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="px-4.5 pb-4.5 pt-1 text-xs text-slate-400 leading-relaxed border-t border-white/5 bg-slate-950/40">
+        Para nada. Con la API oficial de WhatsApp en modo coexistencia sigues usando la app WhatsApp Business en tu celular con el mismo número, y todo se sincroniza con tu equipo.
+      </div>
+    </details>
+
+    <details class="rounded-xl border border-white/8 bg-brand-card overflow-hidden group">
+      <summary class="w-full text-left p-4.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/2 text-xs sm:text-sm font-bold text-white list-none">
+        <span>¿Existe riesgo de que Meta me bloquee el número?</span>
+        <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="px-4.5 pb-4.5 pt-1 text-xs text-slate-400 leading-relaxed border-t border-white/5 bg-slate-950/40">
+        PymsFlow no es una herramienta para enviar spam masivo ni mensajes no solicitados: está diseñado para atender y vender a quien ya te escribe. Al usar la API oficial de WhatsApp, tu número trabaja dentro de las reglas de Meta. Aun así, WhatsApp exige que los mensajes sean con clientes que aceptan recibirlos, y te ayudamos a configurarlo bien desde el inicio.
+      </div>
+    </details>
+
+    <details class="rounded-xl border border-white/8 bg-brand-card overflow-hidden group">
+      <summary class="w-full text-left p-4.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/2 text-xs sm:text-sm font-bold text-white list-none">
+        <span>¿Qué pasa si la IA no sabe responder una duda técnica o de salud?</span>
+        <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="px-4.5 pb-4.5 pt-1 text-xs text-slate-400 leading-relaxed border-t border-white/5 bg-slate-950/40">
+        Si no sabe la respuesta, lo dice y no inventa. La duda queda registrada en "Aprendizaje IA": cuando tu equipo la responde, la IA te propone esa respuesta y solo la usa si una persona la aprueba. En salud nunca promete curar ni tratar, y remite al médico. Los comprobantes de pago, reclamos y peticiones de un asesor pasan a una persona marcados como "Requiere asesor".
+      </div>
+    </details>
+
+    <details class="rounded-xl border border-white/8 bg-brand-card overflow-hidden group">
+      <summary class="w-full text-left p-4.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/2 text-xs sm:text-sm font-bold text-white list-none">
+        <span>¿Cómo funciona la transcripción de notas de voz?</span>
+        <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="px-4.5 pb-4.5 pt-1 text-xs text-slate-400 leading-relaxed border-t border-white/5 bg-slate-950/40">
+        Cuando el cliente envía una nota de voz por WhatsApp, Instagram o Facebook, en unos segundos aparece el texto debajo del audio. La IA lo responde como cualquier mensaje y tu asesor puede leerlo sin escucharlo, o pedirle al Copiloto una respuesta sugerida.
+      </div>
+    </details>
+  </div>
+</section>
+

@@ -1,0 +1,52 @@
+---
+import { canales } from '../../data/site';
+---
+
+<!-- CANALES -->
+<section id="canales" class="py-20 border-t border-white/8">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h2 class="text-xs font-bold text-emerald-400 tracking-wider uppercase">Todos tus canales</h2>
+      <p class="mt-2 text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Capta, atiende y da seguimiento sin saltar de app en app
+      </p>
+      <p class="mt-2 text-xs sm:text-sm text-slate-400">
+        Tus clientes llegan por distintos caminos. PymsFlow los reúne en un solo lugar. Cada canal se conecta a pedido: dinos cuáles usas y los activamos.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {canales.map((grupo) => (
+        <div class="p-5 rounded-2xl bg-[#0F172A]/80 border border-white/8">
+          <h3 class="text-sm font-bold text-white mb-3">{grupo.titulo}</h3>
+          <div class="flex flex-wrap gap-2">
+            {grupo.items.map((item) => (
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-slate-300">{item}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUIÉN -->
+<section class="py-16 border-t border-white/8">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
+      Hecho para negocios latinos, en Latinoamérica y en Estados Unidos
+    </h2>
+    <p class="mt-3 text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto leading-relaxed">
+      Tus clientes te buscan en Google, te ven en Instagram y Facebook, llenan el formulario de tu página o te escriben
+      por WhatsApp. Si tienes una empresa de servicios (limpieza, construcción, instalaciones, fumigación, salud,
+      belleza) o una tienda en línea, PymsFlow junta todo en un solo lugar para que contestes a tiempo y des seguimiento
+      a cada cotización.
+    </p>
+    <div class="mt-6 flex flex-wrap justify-center gap-2 text-[11px] font-semibold text-slate-300">
+      {["Plataforma en español", "Precio en dólares", "WhatsApp, redes y web en un solo lugar", "Sin cobro por contacto"].map((t) => (
+        <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10">{t}</span>
+      ))}
+    </div>
+  </div>
+</section>
+
