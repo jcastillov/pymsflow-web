@@ -46,4 +46,4 @@ export const pilares = [
     ],
   },
 ];
-export const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostración guiada de 10 minutos de PymsFlow para el WhatsApp de mi empresa.");
+export const whatsappDemoUrl =whatsapp("¡Hola equipo PymsFlow! Quiero una demostración guiada de 15 minutos de PymsFlow para el WhatsApp de mi empresa.");

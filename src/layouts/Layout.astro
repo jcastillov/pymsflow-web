@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { PLAN } from '../data/site';
 
 interface Props {
   title?: string;
@@ -14,6 +15,23 @@ const {
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // ID de medición de GA4 (propiedad pymsflow.com, cuenta Webpyms); es público, va en el HTML
 const GA_ID = "G-WSD3H4WLYM";
+const softwareJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PymsFlow CRM",
+  "operatingSystem": "All modern browsers, Web Cloud",
+  "applicationCategory": "BusinessApplication",
+  "creator": {
+    "@type": "Organization",
+    "name": "Webpyms SRL",
+    "url": "https://webpyms.com"
+  },
+  offers: [
+    { "@type": "Offer", name: "PymsFlow Business (mensual)", price: PLAN.mensual.toFixed(2), priceCurrency: "USD" },
+    { "@type": "Offer", name: "PymsFlow Business (anual)", price: PLAN.anual.toFixed(2), priceCurrency: "USD" },
+  ],
+  description: "Sistema en español de captación de clientes y CRM multicanal (web, Google, Meta Ads, WhatsApp, Instagram, Messenger) con seguimiento de ventas y asistente de IA opcional, para negocios latinos en Estados Unidos y Latinoamérica.",
+};
 ---
 
 <!doctype html>
@@ -49,40 +67,12 @@ const GA_ID = "G-WSD3H4WLYM";
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
     <!-- Schema.org JSON-LD para SaaS -->
-    <script type="application/ld+json" is:inline>
-      {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "PymsFlow CRM",
-        "operatingSystem": "All modern browsers, Web Cloud",
-        "applicationCategory": "BusinessApplication",
-        "creator": {
-          "@type": "Organization",
-          "name": "Webpyms SRL",
-          "url": "https://webpyms.com"
-        },
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "PymsFlow Business (mensual)",
-            "price": "99.00",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "PymsFlow Business (anual)",
-            "price": "990.00",
-            "priceCurrency": "USD"
-          }
-        ],
-        "description": "Sistema en español de captación de clientes y CRM multicanal (web, Google, Meta Ads, WhatsApp, Instagram, Messenger) con seguimiento de ventas y asistente de IA opcional, para negocios latinos en Estados Unidos y Latinoamérica."
-      }
-    </script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(softwareJsonLd)} />
 
     <!-- Primera visita (cómo llegó): la usa el formulario de demostración para el bloque "Cómo llegó" del CRM -->
     <script is:inline>
